@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캠퍼스 핏 | Campus Fit - 대학생 맞춤형 운동 에이전트</title>
+  <meta name="description" content="대학생을 위한 AI 맞춤형 운동 루틴 추천 및 세션 관리 서비스. 공강 시간을 활용한 스마트 운동 가이드." />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef7ff',
+              100: '#d9edff',
+              200: '#bce0ff',
+              300: '#8eceff',
+              400: '#59b2ff',
+              500: '#3391ff',
+              600: '#1a70f5',
+              700: '#145ae1',
+              800: '#1749b6',
+              900: '#19408f',
+              950: '#142857',
+            },
+            surface: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            accent: {
+              lime: '#a3e635',
+              emerald: '#34d399',
+              amber: '#fbbf24',
+              rose: '#fb7185',
+              violet: '#a78bfa',
+            },
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'glow-brand': '0 0 20px rgba(51, 145, 255, 0.15)',
+            'glow-lime': '0 0 20px rgba(163, 230, 53, 0.15)',
+            'card': '0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.04)',
+            'card-hover': '0 4px 12px rgba(0,0,0,0.12), 0 16px 40px rgba(0,0,0,0.08)',
+          },
+          animation: {
+            'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+            'slide-up': 'slideUp 0.5s ease-out forwards',
+            'slide-in-right': 'slideInRight 0.4s ease-out forwards',
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'bounce-in': 'bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
+            'float': 'float 3s ease-in-out infinite',
+            'shimmer': 'shimmer 2s linear infinite',
+          },
+          keyframes: {
+            pulseSoft: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.7' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            slideInRight: {
+              '0%': { transform: 'translateX(20px)', opacity: '0' },
+              '100%': { transform: 'translateX(0)', opacity: '1' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            bounceIn: {
+              '0%': { transform: 'scale(0.3)', opacity: '0' },
+              '50%': { transform: 'scale(1.05)' },
+              '70%': { transform: 'scale(0.9)' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Google Fonts: Pretendard + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    /* Horizontal scroll with no scrollbar */
+    .scroll-hide::-webkit-scrollbar { display: none; }
+    .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Glass morphism card */
+    .glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #1a70f5 0%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Shimmer skeleton */
+    .shimmer-bg {
+      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+      background-size: 200% 100%;
+    }
+
+    /* Stat ring */
+    .stat-ring {
+      background: conic-gradient(#3391ff 0% var(--progress, 0%), #e2e8f0 var(--progress, 0%) 100%);
+    }
+
+    /* Nav active indicator */
+    .nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: #3391ff;
+    }
+
+    /* Card hover transform */
+    .card-interactive {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-interactive:hover {
+      transform: translateY(-2px);
+    }
+    .card-interactive:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Animated gradient background */
+    .animated-gradient {
+      background: linear-gradient(-45deg, #1a70f5, #a78bfa, #34d399, #3391ff);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Progress bar animation */
+    .progress-fill {
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Stagger children animation */
+    .stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+    .stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+    .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+    .stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+    .stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+    .stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+    .stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+  </style>
+</head>
+
+<body class="bg-surface-50 min-h-screen pb-24 lg:pb-8">
+
+  <!-- ============================================ -->
+  <!-- MOBILE / TABLET LAYOUT (max-width: 1023px)   -->
+  <!-- ============================================ -->
+
+  <!-- STATUS BAR SPACER (mobile) -->
+  <div class="lg:hidden h-2 bg-surface-50"></div>
+
+  <!-- ============================================ -->
+  <!-- DESKTOP SIDEBAR (lg+)                        -->
+  <!-- ============================================ -->
+  <aside class="hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:flex-col lg:bg-white lg:border-r lg:border-surface-200 lg:z-40">
+    <!-- Sidebar Header -->
+    <div class="flex items-center gap-3 px-6 py-5 border-b border-surface-100">
+      <div class="w-10 h-10 rounded-xl animated-gradient flex items-center justify-center shadow-glow-brand">
+        <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold text-surface-900 leading-tight">Campus Fit</h1>
+        <p class="text-xs text-surface-400">대학생 맞춤 운동 에이전트</p>
+      </div>
+    </div>
+
+    <!-- Sidebar Nav -->
+    <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
+      <a href="#" id="nav-desktop-home" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm transition-all">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>홈 대시보드</span>
+      </a>
+      <a href="#" id="nav-desktop-ai" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="brain" class="w-5 h-5"></i>
+        <span>AI 에이전트</span>
+      </a>
+      <a href="#" id="nav-desktop-routine" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span>루틴 & 다이어리</span>
+      </a>
+      <a href="#" id="nav-desktop-search" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="search" class="w-5 h-5"></i>
+        <span>기구 검색 가이드</span>
+      </a>
+      <a href="#" id="nav-desktop-settings" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="settings" class="w-5 h-5"></i>
+        <span>설정</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="px-4 py-4 border-t border-surface-100">
+      <div class="flex items-center gap-3 px-3 py-2">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-sm font-bold">김</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-surface-800 truncate">김민준</p>
+          <p class="text-xs text-surface-400 truncate">minjun@korea.ac.kr</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================================ -->
+  <!-- MAIN CONTENT AREA                            -->
+  <!-- ============================================ -->
+  <main class="lg:ml-72 max-w-4xl mx-auto">
+
+    <!-- ========== HEADER (Mobile) ========== -->
+    <header class="lg:hidden sticky top-0 z-30 glass px-5 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl animated-gradient flex items-center justify-center shadow-glow-brand">
+            <i data-lucide="dumbbell" class="w-4 h-4 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-surface-900 leading-tight">Campus Fit</h1>
+            <p class="text-[10px] text-surface-400 -mt-0.5">대학생 맞춤 운동 에이전트</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Notification Bell -->
+          <button id="btn-notification" class="relative p-2 rounded-xl hover:bg-surface-100 transition-colors" aria-label="알림">
+            <i data-lucide="bell" class="w-5 h-5 text-surface-500"></i>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-accent-rose rounded-full animate-pulse-soft"></span>
+          </button>
+          <!-- Profile Avatar -->
+          <button id="btn-profile" class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-xs font-bold" aria-label="프로필">
+            김
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== DESKTOP HEADER ========== -->
+    <header class="hidden lg:flex items-center justify-between px-8 py-6">
+      <div>
+        <p class="text-sm text-surface-400 font-medium">안녕하세요, 김민준님 👋</p>
+        <h2 class="text-2xl font-bold text-surface-900 mt-0.5">오늘도 함께 운동해볼까요?</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btn-desktop-notification" class="relative p-2.5 rounded-xl hover:bg-surface-100 transition-colors border border-surface-200" aria-label="알림">
+          <i data-lucide="bell" class="w-5 h-5 text-surface-500"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 bg-accent-rose rounded-full animate-pulse-soft"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========== CONTENT SECTIONS ========== -->
+    <div class="px-5 lg:px-8 space-y-5 lg:space-y-6 animate-fade-in">
+
+      <!-- ===== GREETING + CONGESTION CHIP (Mobile) ===== -->
+      <section class="lg:hidden animate-slide-up" style="animation-delay: 0.05s; opacity: 0;">
+        <p class="text-sm text-surface-400 font-medium">안녕하세요, 김민준님 👋</p>
+        <h2 class="text-xl font-bold text-surface-900 mt-0.5">오늘도 함께 운동해볼까요?</h2>
+
+        <!-- 학내 체육관 혼잡도 Chip (FR-3.4) -->
+        <div class="mt-3 flex items-center gap-2">
+          <div id="chip-congestion" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold cursor-pointer hover:bg-emerald-100 transition-colors">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-soft"></span>
+            <span>학내 체육관</span>
+            <span class="text-emerald-500 font-bold">여유</span>
+            <span class="text-emerald-400">· 12명 이용 중</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DESKTOP CONGESTION CHIP ===== -->
+      <section class="hidden lg:block animate-slide-up" style="animation-delay: 0.05s; opacity: 0;">
+        <div id="chip-congestion-desktop" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold cursor-pointer hover:bg-emerald-100 transition-colors">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse-soft"></span>
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>고려대학교 체육관</span>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-600 text-xs font-bold">여유</span>
+          <span class="text-emerald-400">현재 12명 이용 중</span>
+        </div>
+      </section>
+
+      <!-- ===== AI QUICK START CARD (FR-2.1) ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.1s; opacity: 0;">
+        <div id="card-ai-start" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-5 lg:p-7 text-white shadow-glow-brand card-interactive cursor-pointer">
+          <!-- Decorative blobs -->
+          <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-accent-violet/20 blur-3xl"></div>
+
+          <div class="relative z-10 flex items-start justify-between">
+            <div class="flex-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold mb-3">
+                <i data-lucide="sparkles" class="w-3 h-3"></i>
+                AI 에이전트
+              </div>
+              <h3 class="text-lg lg:text-xl font-bold leading-snug">공강 시간에 딱 맞는<br>운동 루틴 만들어 볼까요?</h3>
+              <p class="text-sm text-white/70 mt-2 leading-relaxed">장소와 가용 시간만 알려주면<br class="lg:hidden">AI가 최적의 루틴을 추천해 드려요</p>
+
+              <button id="btn-ai-start" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-brand-700 text-sm font-bold hover:bg-white/90 active:scale-95 transition-all shadow-lg">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                지금 시작하기
+              </button>
+            </div>
+
+            <!-- Illustration area -->
+            <div class="hidden sm:flex items-center justify-center w-28 h-28 lg:w-36 lg:h-36 rounded-2xl bg-white/10 ml-4 animate-float">
+              <i data-lucide="brain" class="w-14 h-14 lg:w-20 lg:h-20 text-white/60"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== QUICK STATS ROW ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.15s; opacity: 0;">
+        <div class="grid grid-cols-3 gap-3 lg:gap-4">
+          <!-- Stat: 이번 주 운동 -->
+          <div id="stat-weekly" class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
+            <div class="w-12 h-12 lg:w-14 lg:h-14 mx-auto rounded-2xl bg-brand-50 flex items-center justify-center mb-2">
+              <i data-lucide="flame" class="w-6 h-6 lg:w-7 lg:h-7 text-brand-500"></i>
+            </div>
+            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900">4<span class="text-base lg:text-lg font-semibold text-surface-400">회</span></p>
+            <p class="text-[11px] lg:text-xs text-surface-400 mt-0.5 font-medium">이번 주 운동</p>
+          </div>
+          <!-- Stat: 총 볼륨 -->
+          <div id="stat-volume" class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
+            <div class="w-12 h-12 lg:w-14 lg:h-14 mx-auto rounded-2xl bg-accent-lime/10 flex items-center justify-center mb-2">
+              <i data-lucide="trending-up" class="w-6 h-6 lg:w-7 lg:h-7 text-lime-500"></i>
+            </div>
+            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900">12.4<span class="text-base lg:text-lg font-semibold text-surface-400">t</span></p>
+            <p class="text-[11px] lg:text-xs text-surface-400 mt-0.5 font-medium">주간 총 볼륨</p>
+          </div>
+          <!-- Stat: 연속 기록 -->
+          <div id="stat-streak" class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
+            <div class="w-12 h-12 lg:w-14 lg:h-14 mx-auto rounded-2xl bg-amber-50 flex items-center justify-center mb-2">
+              <i data-lucide="zap" class="w-6 h-6 lg:w-7 lg:h-7 text-amber-500"></i>
+            </div>
+            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900">7<span class="text-base lg:text-lg font-semibold text-surface-400">일</span></p>
+            <p class="text-[11px] lg:text-xs text-surface-400 mt-0.5 font-medium">연속 기록 🔥</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WEEKLY CALENDAR STRIP (FR-4.2) ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.2s; opacity: 0;">
+        <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-card">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-surface-800">
+              <span class="text-surface-400 font-medium">7월</span> 3주차
+            </h3>
+            <a href="#" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">전체 보기 →</a>
+          </div>
+
+          <div id="calendar-strip" class="grid grid-cols-7 gap-1.5 lg:gap-2">
+            <!-- Mon -->
+            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
+              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">월</span>
+              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">14</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
+                <i data-lucide="check" class="w-3 h-3 text-white"></i>
+              </div>
+            </div>
+            <!-- Tue -->
+            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
+              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">화</span>
+              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">15</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
+                <i data-lucide="check" class="w-3 h-3 text-white"></i>
+              </div>
+            </div>
+            <!-- Wed -->
+            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
+              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">수</span>
+              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">16</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-surface-200 flex items-center justify-center">
+                <i data-lucide="minus" class="w-3 h-3 text-surface-400"></i>
+              </div>
+            </div>
+            <!-- Thu -->
+            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
+              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">목</span>
+              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">17</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
+                <i data-lucide="check" class="w-3 h-3 text-white"></i>
+              </div>
+            </div>
+            <!-- Fri (Today) -->
+            <div class="flex flex-col items-center py-2 rounded-xl bg-brand-50 border-2 border-brand-300 cursor-pointer">
+              <span class="text-[10px] lg:text-xs text-brand-500 font-bold">금</span>
+              <span class="text-sm lg:text-base font-extrabold text-brand-700 mt-0.5">18</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
+                <i data-lucide="check" class="w-3 h-3 text-white"></i>
+              </div>
+            </div>
+            <!-- Sat -->
+            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors opacity-50">
+              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">토</span>
+              <span class="text-sm lg:text-base font-bold text-surface-400 mt-0.5">19</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-surface-100"></div>
+            </div>
+            <!-- Sun -->
+            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors opacity-50">
+              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">일</span>
+              <span class="text-sm lg:text-base font-bold text-surface-400 mt-0.5">20</span>
+              <div class="w-5 h-5 mt-1 rounded-full bg-surface-100"></div>
+            </div>
+          </div>
+
+          <!-- Weekly progress -->
+          <div class="mt-4 pt-3 border-t border-surface-100">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-surface-500 font-medium">주간 목표 달성률</span>
+              <span class="text-brand-600 font-bold">4 / 5일 완료</span>
+            </div>
+            <div class="h-2 bg-surface-100 rounded-full overflow-hidden">
+              <div class="progress-fill h-full rounded-full bg-gradient-to-r from-brand-400 to-brand-600" style="width: 80%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TODAY'S SESSION CARD ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.25s; opacity: 0;">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base lg:text-lg font-bold text-surface-900">오늘의 세션</h3>
+          <span class="text-xs text-surface-400 font-medium">완료됨 ✅</span>
+        </div>
+
+        <div id="card-today-session" class="bg-white rounded-2xl overflow-hidden shadow-card card-interactive">
+          <!-- Session header -->
+          <div class="px-5 py-4 border-b border-surface-100 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-violet/20 to-brand-100 flex items-center justify-center">
+                <i data-lucide="target" class="w-5 h-5 text-brand-600"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-surface-800">상체 · 가슴 & 삼두</h4>
+                <p class="text-xs text-surface-400 mt-0.5">학교 헬스장 · 52분</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-xs font-bold">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              완료
+            </div>
+          </div>
+
+          <!-- Exercise list -->
+          <div class="px-5 py-3 space-y-2.5">
+            <div class="flex items-center justify-between py-1.5">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">1</span>
+                <div>
+                  <p class="text-sm font-semibold text-surface-700">벤치프레스</p>
+                  <p class="text-[11px] text-surface-400">4세트 · 60kg · 8~10회</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-0.5">
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1.5">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">2</span>
+                <div>
+                  <p class="text-sm font-semibold text-surface-700">인클라인 덤벨 프레스</p>
+                  <p class="text-[11px] text-surface-400">3세트 · 20kg · 10~12회</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-0.5">
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1.5">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">3</span>
+                <div>
+                  <p class="text-sm font-semibold text-surface-700">케이블 플라이</p>
+                  <p class="text-[11px] text-surface-400">3세트 · 15kg · 12~15회</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-0.5">
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1.5">
+              <div class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">4</span>
+                <div>
+                  <p class="text-sm font-semibold text-surface-700">트라이셉스 푸시다운</p>
+                  <p class="text-[11px] text-surface-400">3세트 · 25kg · 12회</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-0.5">
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Session summary footer -->
+          <div class="px-5 py-3 bg-surface-50 border-t border-surface-100 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="text-center">
+                <p class="text-xs text-surface-400">총 볼륨</p>
+                <p class="text-sm font-bold text-surface-800">3,240 kg</p>
+              </div>
+              <div class="w-px h-6 bg-surface-200"></div>
+              <div class="text-center">
+                <p class="text-xs text-surface-400">소모 칼로리</p>
+                <p class="text-sm font-bold text-surface-800">~286 kcal</p>
+              </div>
+            </div>
+            <button id="btn-session-detail" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">
+              상세 보기 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== GROWTH BADGE (FR-4.3) ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.3s; opacity: 0;">
+        <div id="card-growth" class="relative overflow-hidden bg-gradient-to-r from-amber-50 to-amber-100/50 border border-amber-200/60 rounded-2xl p-4 lg:p-5 card-interactive cursor-pointer">
+          <div class="absolute -top-6 -right-4 w-24 h-24 rounded-full bg-amber-300/10 blur-xl"></div>
+          <div class="relative flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-200/50 flex items-center justify-center animate-bounce-in" style="animation-delay: 0.5s; opacity: 0;">
+              <span class="text-2xl">🏆</span>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 mb-0.5">
+                <h4 class="text-sm font-bold text-amber-900">새로운 성장 배지!</h4>
+                <span class="px-2 py-0.5 rounded-md bg-amber-200/60 text-amber-700 text-[10px] font-bold">NEW</span>
+              </div>
+              <p class="text-xs text-amber-700/80 leading-relaxed">벤치프레스 1RM 추정치가 <strong class="text-amber-800">65kg → 70kg</strong>으로 상승했어요! 🎉</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MY ROUTINES (FR-4.1) ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.35s; opacity: 0;">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base lg:text-lg font-bold text-surface-900">내 루틴 보관함</h3>
+          <a href="#" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">전체 보기 →</a>
+        </div>
+
+        <div class="flex gap-3 overflow-x-auto scroll-hide pb-1 stagger-children">
+          <!-- Routine Card 1 -->
+          <div id="routine-1" class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer animate-slide-in-right" style="opacity: 0;">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center mb-3">
+              <i data-lucide="dumbbell" class="w-5 h-5 text-brand-600"></i>
+            </div>
+            <h4 class="text-sm font-bold text-surface-800 leading-snug">월요일 상체<br class="lg:hidden">루틴</h4>
+            <p class="text-[11px] text-surface-400 mt-1">5종목 · 약 50분</p>
+            <div class="flex items-center gap-1 mt-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-500 text-[10px] font-semibold">가슴</span>
+              <span class="px-2 py-0.5 rounded-md bg-accent-violet/10 text-violet-500 text-[10px] font-semibold">삼두</span>
+            </div>
+          </div>
+
+          <!-- Routine Card 2 -->
+          <div id="routine-2" class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer animate-slide-in-right" style="opacity: 0;">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center mb-3">
+              <i data-lucide="footprints" class="w-5 h-5 text-emerald-600"></i>
+            </div>
+            <h4 class="text-sm font-bold text-surface-800 leading-snug">수요일 하체<br class="lg:hidden">루틴</h4>
+            <p class="text-[11px] text-surface-400 mt-1">4종목 · 약 45분</p>
+            <div class="flex items-center gap-1 mt-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-500 text-[10px] font-semibold">대퇴사두</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-500 text-[10px] font-semibold">햄스트링</span>
+            </div>
+          </div>
+
+          <!-- Routine Card 3 -->
+          <div id="routine-3" class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer animate-slide-in-right" style="opacity: 0;">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center mb-3">
+              <i data-lucide="home" class="w-5 h-5 text-rose-500"></i>
+            </div>
+            <h4 class="text-sm font-bold text-surface-800 leading-snug">공강 자취방<br class="lg:hidden">홈트</h4>
+            <p class="text-[11px] text-surface-400 mt-1">6종목 · 약 30분</p>
+            <div class="flex items-center gap-1 mt-2.5">
+              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-500 text-[10px] font-semibold">맨몸</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-500 text-[10px] font-semibold">전신</span>
+            </div>
+          </div>
+
+          <!-- Add New Routine -->
+          <div id="routine-add" class="flex-none w-48 lg:w-56 bg-surface-50 rounded-2xl p-4 border-2 border-dashed border-surface-200 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-100 hover:border-surface-300 transition-all card-interactive animate-slide-in-right" style="opacity: 0;">
+            <div class="w-10 h-10 rounded-xl bg-white border border-surface-200 flex items-center justify-center mb-2">
+              <i data-lucide="plus" class="w-5 h-5 text-surface-400"></i>
+            </div>
+            <p class="text-xs font-semibold text-surface-400">새 루틴 추가</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== VOLUME GROWTH CHART (FR-4.3) ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.4s; opacity: 0;">
+        <div class="bg-white rounded-2xl p-5 lg:p-6 shadow-card">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-surface-900">성장 트래킹</h3>
+              <p class="text-xs text-surface-400 mt-0.5">주간 총 운동 볼륨 변화</p>
+            </div>
+            <div class="flex items-center gap-1 bg-surface-50 rounded-lg p-0.5">
+              <button id="btn-chart-weekly" class="px-3 py-1 rounded-md bg-white text-xs font-semibold text-surface-700 shadow-sm">주간</button>
+              <button id="btn-chart-monthly" class="px-3 py-1 rounded-md text-xs font-medium text-surface-400 hover:text-surface-600 transition-colors">월간</button>
+            </div>
+          </div>
+
+          <!-- Simple bar chart visualization -->
+          <div class="flex items-end justify-between gap-2 h-36 lg:h-44 px-1">
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-surface-200 transition-all duration-700" style="height: 45%;"></div>
+              <span class="text-[10px] text-surface-400 font-medium">1주</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-surface-200 transition-all duration-700" style="height: 55%;"></div>
+              <span class="text-[10px] text-surface-400 font-medium">2주</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-brand-300 transition-all duration-700" style="height: 60%;"></div>
+              <span class="text-[10px] text-surface-400 font-medium">3주</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-brand-400 transition-all duration-700" style="height: 72%;"></div>
+              <span class="text-[10px] text-surface-400 font-medium">4주</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-brand-400 transition-all duration-700" style="height: 68%;"></div>
+              <span class="text-[10px] text-surface-400 font-medium">5주</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-brand-500 transition-all duration-700" style="height: 85%;"></div>
+              <span class="text-[10px] text-surface-400 font-medium">6주</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 flex-1">
+              <div class="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-brand-400 transition-all duration-700 relative" style="height: 95%;">
+                <span class="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-brand-600">12.4t</span>
+              </div>
+              <span class="text-[10px] text-brand-500 font-bold">이번주</span>
+            </div>
+          </div>
+
+          <!-- Growth indicator -->
+          <div class="mt-4 pt-3 border-t border-surface-100 flex items-center gap-2">
+            <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-xs font-bold">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+              +12%
+            </div>
+            <span class="text-xs text-surface-400">지난 주 대비 볼륨이 증가했어요!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== EQUIPMENT SEARCH QUICK ACCESS (FR-3.1) ===== -->
+      <section class="animate-slide-up" style="animation-delay: 0.45s; opacity: 0;">
+        <div id="card-search-equipment" class="bg-white rounded-2xl p-5 lg:p-6 shadow-card card-interactive">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center">
+              <i data-lucide="scan-search" class="w-6 h-6 text-surface-500"></i>
+            </div>
+            <div class="flex-1">
+              <h4 class="text-sm font-bold text-surface-800">기구 사용법이 궁금하다면?</h4>
+              <p class="text-xs text-surface-400 mt-0.5">헬스장 기구 이름을 검색해 보세요</p>
+            </div>
+            <i data-lucide="arrow-right" class="w-5 h-5 text-surface-300"></i>
+          </div>
+
+          <!-- Search input preview -->
+          <div class="mt-4 flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-50 border border-surface-200">
+            <i data-lucide="search" class="w-4 h-4 text-surface-300"></i>
+            <input
+              id="input-search-equipment"
+              type="text"
+              placeholder="예: 렛풀다운, 레그프레스, 케이블 머신..."
+              class="flex-1 bg-transparent text-sm text-surface-700 placeholder:text-surface-300 outline-none"
+              readonly
+            />
+          </div>
+
+          <!-- Popular searches -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">🔥 렛풀다운</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">레그프레스</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">체스트프레스</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">스미스 머신</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ROUTINE SHARE CTA (FR-4.4) ===== -->
+      <section class="animate-slide-up mb-4" style="animation-delay: 0.5s; opacity: 0;">
+        <div id="card-share" class="relative overflow-hidden bg-gradient-to-br from-violet-50 via-violet-100/50 to-brand-50 border border-violet-200/60 rounded-2xl p-5 lg:p-6 card-interactive cursor-pointer">
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 rounded-full bg-accent-violet/10 blur-2xl"></div>
+          <div class="relative flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-violet-200/50 flex items-center justify-center">
+              <i data-lucide="share-2" class="w-6 h-6 text-violet-600"></i>
+            </div>
+            <div class="flex-1">
+              <h4 class="text-sm font-bold text-violet-900">친구에게 내 루틴을 공유해 보세요!</h4>
+              <p class="text-xs text-violet-600/70 mt-0.5 leading-relaxed">카카오톡, 에브리타임으로 링크 공유 가능</p>
+            </div>
+            <i data-lucide="chevron-right" class="w-5 h-5 text-violet-300"></i>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- end content sections -->
+
+  </main>
+
+  <!-- ============================================ -->
+  <!-- BOTTOM NAVIGATION BAR (Mobile/Tablet)        -->
+  <!-- ============================================ -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-surface-200/60">
+    <div class="max-w-md mx-auto flex items-center justify-around px-2 py-2">
+      <!-- Home -->
+      <a href="#" id="nav-home" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5 nav-active">
+        <i data-lucide="home" class="w-5 h-5 text-brand-600"></i>
+        <span class="text-[10px] font-bold text-brand-600">홈</span>
+      </a>
+      <!-- AI Agent -->
+      <a href="#" id="nav-ai" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5">
+        <i data-lucide="brain" class="w-5 h-5 text-surface-400"></i>
+        <span class="text-[10px] font-medium text-surface-400">AI 에이전트</span>
+      </a>
+      <!-- Center Action Button -->
+      <button id="nav-action" class="relative -mt-5 w-14 h-14 rounded-2xl animated-gradient flex items-center justify-center shadow-lg shadow-brand-500/25 active:scale-90 transition-transform" aria-label="운동 시작">
+        <i data-lucide="play" class="w-6 h-6 text-white"></i>
+      </button>
+      <!-- Routine & Diary -->
+      <a href="#" id="nav-routine" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5">
+        <i data-lucide="calendar-days" class="w-5 h-5 text-surface-400"></i>
+        <span class="text-[10px] font-medium text-surface-400">루틴</span>
+      </a>
+      <!-- Settings -->
+      <a href="#" id="nav-settings" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5">
+        <i data-lucide="settings" class="w-5 h-5 text-surface-400"></i>
+        <span class="text-[10px] font-medium text-surface-400">설정</span>
+      </a>
+    </div>
+    <!-- Safe area spacer for notch devices -->
+    <div class="h-[env(safe-area-inset-bottom)] bg-white/80"></div>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- SCRIPTS                                      -->
+  <!-- ============================================ -->
+  <script>
+    // Initialize Lucide icons
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Animate progress bar on load
+      setTimeout(() => {
+        const progressBars = document.querySelectorAll('.progress-fill');
+        progressBars.forEach(bar => {
+          bar.style.width = bar.style.width; // trigger reflow
+        });
+      }, 300);
+
+      // Congestion chip click handler (demo)
+      const congestionChips = document.querySelectorAll('#chip-congestion, #chip-congestion-desktop');
+      congestionChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chip.classList.add('ring-2', 'ring-emerald-300');
+          setTimeout(() => chip.classList.remove('ring-2', 'ring-emerald-300'), 1000);
+        });
+      });
+
+      // AI Start button interaction
+      const aiStartBtn = document.getElementById('btn-ai-start');
+      if (aiStartBtn) {
+        aiStartBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          aiStartBtn.innerHTML = `
+            <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            루틴 생성 중...
+          `;
+          setTimeout(() => {
+            aiStartBtn.innerHTML = `
+              <i data-lucide="check" class="w-4 h-4"></i>
+              루틴이 준비되었어요!
+            `;
+            lucide.createIcons();
+            setTimeout(() => {
+              aiStartBtn.innerHTML = `
+                <i data-lucide="play" class="w-4 h-4"></i>
+                지금 시작하기
+              `;
+              lucide.createIcons();
+            }, 2000);
+          }, 2000);
+        });
+      }
+
+      // Mobile nav active state toggle
+      const navItems = document.querySelectorAll('#nav-home, #nav-ai, #nav-routine, #nav-settings');
+      navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          navItems.forEach(n => {
+            n.classList.remove('nav-active');
+            n.querySelector('i').classList.remove('text-brand-600');
+            n.querySelector('i').classList.add('text-surface-400');
+            n.querySelector('span').classList.remove('text-brand-600', 'font-bold');
+            n.querySelector('span').classList.add('text-surface-400', 'font-medium');
+          });
+          item.classList.add('nav-active');
+          item.querySelector('i').classList.remove('text-surface-400');
+          item.querySelector('i').classList.add('text-brand-600');
+          item.querySelector('span').classList.remove('text-surface-400', 'font-medium');
+          item.querySelector('span').classList.add('text-brand-600', 'font-bold');
+        });
+      });
+
+      // Chart toggle
+      const weeklyBtn = document.getElementById('btn-chart-weekly');
+      const monthlyBtn = document.getElementById('btn-chart-monthly');
+      if (weeklyBtn && monthlyBtn) {
+        [weeklyBtn, monthlyBtn].forEach(btn => {
+          btn.addEventListener('click', () => {
+            weeklyBtn.classList.toggle('bg-white', btn === weeklyBtn);
+            weeklyBtn.classList.toggle('text-surface-700', btn === weeklyBtn);
+            weeklyBtn.classList.toggle('shadow-sm', btn === weeklyBtn);
+            weeklyBtn.classList.toggle('text-surface-400', btn !== weeklyBtn);
+            monthlyBtn.classList.toggle('bg-white', btn === monthlyBtn);
+            monthlyBtn.classList.toggle('text-surface-700', btn === monthlyBtn);
+            monthlyBtn.classList.toggle('shadow-sm', btn === monthlyBtn);
+            monthlyBtn.classList.toggle('text-surface-400', btn !== monthlyBtn);
+          });
+        });
+      }
+
+      // Intersection Observer for scroll animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px',
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.animate-slide-up, .animate-slide-in-right, .animate-bounce-in').forEach(el => {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>
