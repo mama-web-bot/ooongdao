@@ -14,42 +14,18 @@
         extend: {
           colors: {
             brand: {
-              50: '#eef7ff',
-              100: '#d9edff',
-              200: '#bce0ff',
-              300: '#8eceff',
-              400: '#59b2ff',
-              500: '#3391ff',
-              600: '#1a70f5',
-              700: '#145ae1',
-              800: '#1749b6',
-              900: '#19408f',
-              950: '#142857',
+              50: '#eef7ff', 100: '#d9edff', 200: '#bce0ff', 300: '#8eceff',
+              400: '#59b2ff', 500: '#3391ff', 600: '#1a70f5', 700: '#145ae1',
+              800: '#1749b6', 900: '#19408f', 950: '#142857',
             },
             surface: {
-              50: '#f8fafc',
-              100: '#f1f5f9',
-              200: '#e2e8f0',
-              300: '#cbd5e1',
-              400: '#94a3b8',
-              500: '#64748b',
-              600: '#475569',
-              700: '#334155',
-              800: '#1e293b',
-              900: '#0f172a',
-              950: '#020617',
+              50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1',
+              400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155',
+              800: '#1e293b', 900: '#0f172a', 950: '#020617',
             },
-            accent: {
-              lime: '#a3e635',
-              emerald: '#34d399',
-              amber: '#fbbf24',
-              rose: '#fb7185',
-              violet: '#a78bfa',
-            },
+            accent: { lime: '#a3e635', emerald: '#34d399', amber: '#fbbf24', rose: '#fb7185', violet: '#a78bfa' },
           },
-          fontFamily: {
-            sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'],
-          },
+          fontFamily: { sans: ['Pretendard', 'Inter', 'system-ui', 'sans-serif'] },
           boxShadow: {
             'glow-brand': '0 0 20px rgba(51, 145, 255, 0.15)',
             'glow-lime': '0 0 20px rgba(163, 230, 53, 0.15)',
@@ -64,38 +40,16 @@
             'bounce-in': 'bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards',
             'float': 'float 3s ease-in-out infinite',
             'shimmer': 'shimmer 2s linear infinite',
+            'spin-slow': 'spin 2s linear infinite',
           },
           keyframes: {
-            pulseSoft: {
-              '0%, 100%': { opacity: '1' },
-              '50%': { opacity: '0.7' },
-            },
-            slideUp: {
-              '0%': { transform: 'translateY(20px)', opacity: '0' },
-              '100%': { transform: 'translateY(0)', opacity: '1' },
-            },
-            slideInRight: {
-              '0%': { transform: 'translateX(20px)', opacity: '0' },
-              '100%': { transform: 'translateX(0)', opacity: '1' },
-            },
-            fadeIn: {
-              '0%': { opacity: '0' },
-              '100%': { opacity: '1' },
-            },
-            bounceIn: {
-              '0%': { transform: 'scale(0.3)', opacity: '0' },
-              '50%': { transform: 'scale(1.05)' },
-              '70%': { transform: 'scale(0.9)' },
-              '100%': { transform: 'scale(1)', opacity: '1' },
-            },
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-6px)' },
-            },
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
-            },
+            pulseSoft: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0.7' } },
+            slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+            slideInRight: { '0%': { transform: 'translateX(20px)', opacity: '0' }, '100%': { transform: 'translateX(0)', opacity: '1' } },
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            bounceIn: { '0%': { transform: 'scale(0.3)', opacity: '0' }, '50%': { transform: 'scale(1.05)' }, '70%': { transform: 'scale(0.9)' }, '100%': { transform: 'scale(1)', opacity: '1' } },
+            float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
+            shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
           },
         },
       },
@@ -112,110 +66,239 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Pretendard', 'Inter', system-ui, sans-serif;
-      background-color: #f8fafc;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    /* Custom scrollbar */
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Pretendard', 'Inter', system-ui, sans-serif; background-color: #f8fafc; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
-
-    /* Horizontal scroll with no scrollbar */
     .scroll-hide::-webkit-scrollbar { display: none; }
     .scroll-hide { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Glass morphism card */
-    .glass {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.6);
-    }
-
-    /* Gradient text */
-    .gradient-text {
-      background: linear-gradient(135deg, #1a70f5 0%, #a78bfa 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Shimmer skeleton */
-    .shimmer-bg {
-      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-      background-size: 200% 100%;
-    }
-
-    /* Stat ring */
-    .stat-ring {
-      background: conic-gradient(#3391ff 0% var(--progress, 0%), #e2e8f0 var(--progress, 0%) 100%);
-    }
-
-    /* Nav active indicator */
-    .nav-active::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: #3391ff;
-    }
-
-    /* Card hover transform */
-    .card-interactive {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card-interactive:hover {
-      transform: translateY(-2px);
-    }
-    .card-interactive:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    /* Animated gradient background */
-    .animated-gradient {
-      background: linear-gradient(-45deg, #1a70f5, #a78bfa, #34d399, #3391ff);
-      background-size: 400% 400%;
-      animation: gradientShift 8s ease infinite;
-    }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Progress bar animation */
-    .progress-fill {
-      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Stagger children animation */
+    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.6); }
+    .gradient-text { background: linear-gradient(135deg, #1a70f5 0%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .shimmer-bg { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; }
+    .nav-active::after { content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 999px; background: #3391ff; }
+    .card-interactive { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-interactive:hover { transform: translateY(-2px); }
+    .card-interactive:active { transform: translateY(0) scale(0.98); }
+    .animated-gradient { background: linear-gradient(-45deg, #1a70f5, #a78bfa, #34d399, #3391ff); background-size: 400% 400%; animation: gradientShift 8s ease infinite; }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .progress-fill { transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); }
     .stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
     .stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
     .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
     .stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
-    .stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
-    .stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
-    .stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+
+    /* View transitions */
+    .view-container { display: none; animation: fadeIn 0.3s ease-out; }
+    .view-container.active { display: block; }
+
+    /* Modal overlay */
+    .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.active { display: flex; }
+
+    /* Timer ring */
+    .timer-ring { transform: rotate(-90deg); }
+    .timer-ring circle { transition: stroke-dashoffset 1s linear; }
+
+    /* Toast notification */
+    .toast { position: fixed; top: 1rem; left: 50%; transform: translateX(-50%) translateY(-120%); z-index: 200; transition: transform 0.3s ease; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Checkbox check animation */
+    .set-check { transition: all 0.2s ease; }
+    .set-check.checked { background: #3391ff; border-color: #3391ff; }
+
+    /* Chip selector */
+    .chip-select { transition: all 0.15s ease; }
+    .chip-select.selected { background: #1a70f5; color: white; border-color: #1a70f5; }
+
+    /* Equipment card glow */
+    .equip-card:hover { box-shadow: 0 0 0 2px rgba(51,145,255,0.3), 0 8px 24px rgba(0,0,0,0.08); }
+
+    /* Calendar cell */
+    .cal-cell { transition: all 0.15s ease; }
+    .cal-cell:hover { background: #eef7ff; }
+    .cal-cell.today { border: 2px solid #3391ff; }
+    .cal-cell.has-workout::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; border-radius: 999px; background: #3391ff; }
+
+    /* Onboarding step indicator */
+    .step-dot { width: 8px; height: 8px; border-radius: 999px; background: #e2e8f0; transition: all 0.3s ease; }
+    .step-dot.active { width: 24px; background: #3391ff; }
   </style>
 </head>
 
 <body class="bg-surface-50 min-h-screen pb-24 lg:pb-8">
 
-  <!-- ============================================ -->
-  <!-- MOBILE / TABLET LAYOUT (max-width: 1023px)   -->
-  <!-- ============================================ -->
+  <!-- ====== TOAST NOTIFICATION ====== -->
+  <div id="toast" class="toast">
+    <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-900 text-white text-sm font-semibold shadow-xl">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-emerald"></i>
+      <span id="toast-msg">저장되었습니다</span>
+    </div>
+  </div>
+
+  <!-- ====== ONBOARDING MODAL ====== -->
+  <div id="modal-onboarding" class="modal-overlay">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <!-- Step 1: Email Verification -->
+      <div id="onboard-step-1" class="p-6 lg:p-8">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 mx-auto rounded-2xl animated-gradient flex items-center justify-center shadow-glow-brand mb-4">
+            <i data-lucide="dumbbell" class="w-8 h-8 text-white"></i>
+          </div>
+          <h2 class="text-xl font-bold text-surface-900">Campus Fit에 오신 걸 환영합니다!</h2>
+          <p class="text-sm text-surface-400 mt-1">대학 이메일로 간편하게 시작하세요</p>
+        </div>
+        <div class="space-y-3">
+          <label class="text-xs font-semibold text-surface-600">대학 이메일 주소</label>
+          <div class="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-surface-200 focus-within:border-brand-400 transition-colors">
+            <i data-lucide="mail" class="w-4 h-4 text-surface-300"></i>
+            <input id="input-email" type="email" placeholder="학번@university.ac.kr" class="flex-1 bg-transparent text-sm text-surface-700 placeholder:text-surface-300 outline-none" />
+          </div>
+          <p id="email-error" class="text-xs text-red-500 hidden">*.ac.kr 형식의 대학 이메일을 입력해주세요</p>
+          <button id="btn-send-code" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 active:scale-[0.98] transition-all shadow-lg shadow-brand-500/20">
+            인증 코드 받기
+          </button>
+        </div>
+
+        <!-- Code input (hidden initially) -->
+        <div id="code-section" class="mt-4 space-y-3 hidden">
+          <label class="text-xs font-semibold text-surface-600">인증 코드 6자리</label>
+          <div class="flex gap-2 justify-center">
+            <input class="code-digit w-11 h-12 rounded-xl border-2 border-surface-200 text-center text-lg font-bold text-surface-800 focus:border-brand-400 outline-none transition-colors" maxlength="1" />
+            <input class="code-digit w-11 h-12 rounded-xl border-2 border-surface-200 text-center text-lg font-bold text-surface-800 focus:border-brand-400 outline-none transition-colors" maxlength="1" />
+            <input class="code-digit w-11 h-12 rounded-xl border-2 border-surface-200 text-center text-lg font-bold text-surface-800 focus:border-brand-400 outline-none transition-colors" maxlength="1" />
+            <input class="code-digit w-11 h-12 rounded-xl border-2 border-surface-200 text-center text-lg font-bold text-surface-800 focus:border-brand-400 outline-none transition-colors" maxlength="1" />
+            <input class="code-digit w-11 h-12 rounded-xl border-2 border-surface-200 text-center text-lg font-bold text-surface-800 focus:border-brand-400 outline-none transition-colors" maxlength="1" />
+            <input class="code-digit w-11 h-12 rounded-xl border-2 border-surface-200 text-center text-lg font-bold text-surface-800 focus:border-brand-400 outline-none transition-colors" maxlength="1" />
+          </div>
+          <button id="btn-verify-code" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 active:scale-[0.98] transition-all">
+            인증 확인
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Onboarding survey -->
+      <div id="onboard-step-2" class="p-6 lg:p-8 hidden">
+        <div class="text-center mb-6">
+          <h2 class="text-xl font-bold text-surface-900">나에 대해 알려주세요 💪</h2>
+          <p class="text-sm text-surface-400 mt-1">맞춤 루틴을 위한 간단한 설문이에요</p>
+        </div>
+
+        <div class="space-y-5">
+          <!-- Goal -->
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-2 block">운동 목적</label>
+            <div class="flex flex-wrap gap-2" id="goal-chips">
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="diet">🏃 다이어트</button>
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="bulk">💪 벌크업</button>
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="stamina">❤️ 체력 증진</button>
+            </div>
+          </div>
+          <!-- Place -->
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-2 block">선호 운동 장소</label>
+            <div class="flex flex-wrap gap-2" id="place-chips">
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="gym">🏋️ 학교 헬스장</button>
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="home">🏠 홈트 (자취방/기숙사)</button>
+            </div>
+          </div>
+          <!-- Level -->
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-2 block">운동 레벨</label>
+            <div class="flex flex-wrap gap-2" id="level-chips">
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="beginner">🌱 초급</button>
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="intermediate">🌿 중급</button>
+              <button class="chip-select px-4 py-2 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 hover:border-brand-300" data-value="advanced">🌳 고급</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-onboard-complete" class="w-full mt-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 active:scale-[0.98] transition-all shadow-lg shadow-brand-500/20">
+          시작하기 🚀
+        </button>
+
+        <!-- Step dots -->
+        <div class="flex items-center justify-center gap-2 mt-4">
+          <div class="step-dot"></div>
+          <div class="step-dot active"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== EQUIPMENT GUIDE MODAL ====== -->
+  <div id="modal-equipment" class="modal-overlay">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[85vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b border-surface-100 px-5 py-4 flex items-center justify-between z-10">
+        <h3 id="equip-modal-title" class="text-base font-bold text-surface-900">기구 가이드</h3>
+        <button id="btn-close-equip-modal" class="p-2 rounded-xl hover:bg-surface-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5 text-surface-400"></i>
+        </button>
+      </div>
+      <div id="equip-modal-body" class="p-5">
+        <!-- Dynamically filled -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SESSION COMPLETE MODAL ====== -->
+  <div id="modal-session-complete" class="modal-overlay">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden text-center p-6 lg:p-8">
+      <div class="w-20 h-20 mx-auto rounded-full bg-emerald-50 flex items-center justify-center mb-4 animate-bounce-in">
+        <span class="text-4xl">🎉</span>
+      </div>
+      <h2 class="text-xl font-bold text-surface-900 mb-1">운동 완료!</h2>
+      <p class="text-sm text-surface-400 mb-5">오늘도 수고했어요 💪</p>
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="bg-surface-50 rounded-xl p-3">
+          <p class="text-xs text-surface-400">운동 시간</p>
+          <p id="report-time" class="text-lg font-bold text-surface-800 mt-0.5">0분</p>
+        </div>
+        <div class="bg-surface-50 rounded-xl p-3">
+          <p class="text-xs text-surface-400">총 볼륨</p>
+          <p id="report-volume" class="text-lg font-bold text-surface-800 mt-0.5">0 kg</p>
+        </div>
+        <div class="bg-surface-50 rounded-xl p-3">
+          <p class="text-xs text-surface-400">소모 칼로리</p>
+          <p id="report-kcal" class="text-lg font-bold text-surface-800 mt-0.5">~0 kcal</p>
+        </div>
+      </div>
+      <div id="report-growth" class="hidden mb-5 px-4 py-3 rounded-xl bg-amber-50 border border-amber-200">
+        <p class="text-sm font-bold text-amber-800">🏆 새로운 개인 기록!</p>
+        <p id="report-growth-text" class="text-xs text-amber-600 mt-0.5"></p>
+      </div>
+      <button id="btn-close-report" class="w-full py-3 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 active:scale-[0.98] transition-all">
+        홈으로 돌아가기
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== SHARE MODAL ====== -->
+  <div id="modal-share" class="modal-overlay">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6">
+      <h3 class="text-base font-bold text-surface-900 mb-4">루틴 공유하기</h3>
+      <div class="flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-50 border border-surface-200 mb-4">
+        <i data-lucide="link" class="w-4 h-4 text-surface-400"></i>
+        <input id="share-link-input" type="text" readonly class="flex-1 bg-transparent text-xs text-surface-500 outline-none" value="https://campusfit.app/r/abc123" />
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <button id="btn-copy-link" class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-surface-50 transition-colors">
+          <div class="w-10 h-10 rounded-full bg-surface-100 flex items-center justify-center"><i data-lucide="copy" class="w-5 h-5 text-surface-500"></i></div>
+          <span class="text-[11px] font-medium text-surface-500">링크 복사</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-surface-50 transition-colors">
+          <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center"><span class="text-lg">💬</span></div>
+          <span class="text-[11px] font-medium text-surface-500">카카오톡</span>
+        </button>
+        <button class="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-surface-50 transition-colors">
+          <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center"><span class="text-lg">🎓</span></div>
+          <span class="text-[11px] font-medium text-surface-500">에브리타임</span>
+        </button>
+      </div>
+      <button id="btn-close-share" class="w-full py-2.5 rounded-xl border border-surface-200 text-sm font-semibold text-surface-500 hover:bg-surface-50 transition-colors">닫기</button>
+    </div>
+  </div>
 
   <!-- STATUS BAR SPACER (mobile) -->
   <div class="lg:hidden h-2 bg-surface-50"></div>
@@ -224,7 +307,6 @@
   <!-- DESKTOP SIDEBAR (lg+)                        -->
   <!-- ============================================ -->
   <aside class="hidden lg:flex lg:fixed lg:inset-y-0 lg:left-0 lg:w-72 lg:flex-col lg:bg-white lg:border-r lg:border-surface-200 lg:z-40">
-    <!-- Sidebar Header -->
     <div class="flex items-center gap-3 px-6 py-5 border-b border-surface-100">
       <div class="w-10 h-10 rounded-xl animated-gradient flex items-center justify-center shadow-glow-brand">
         <i data-lucide="dumbbell" class="w-5 h-5 text-white"></i>
@@ -234,38 +316,29 @@
         <p class="text-xs text-surface-400">대학생 맞춤 운동 에이전트</p>
       </div>
     </div>
-
-    <!-- Sidebar Nav -->
     <nav class="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
-      <a href="#" id="nav-desktop-home" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm transition-all">
-        <i data-lucide="home" class="w-5 h-5"></i>
-        <span>홈 대시보드</span>
+      <a href="#" data-nav="home" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand-50 text-brand-700 font-semibold text-sm transition-all">
+        <i data-lucide="home" class="w-5 h-5"></i><span>홈 대시보드</span>
       </a>
-      <a href="#" id="nav-desktop-ai" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
-        <i data-lucide="brain" class="w-5 h-5"></i>
-        <span>AI 에이전트</span>
+      <a href="#" data-nav="ai" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="brain" class="w-5 h-5"></i><span>AI 에이전트</span>
       </a>
-      <a href="#" id="nav-desktop-routine" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
-        <i data-lucide="calendar-days" class="w-5 h-5"></i>
-        <span>루틴 & 다이어리</span>
+      <a href="#" data-nav="routine" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="calendar-days" class="w-5 h-5"></i><span>루틴 & 다이어리</span>
       </a>
-      <a href="#" id="nav-desktop-search" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
-        <i data-lucide="search" class="w-5 h-5"></i>
-        <span>기구 검색 가이드</span>
+      <a href="#" data-nav="search" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="search" class="w-5 h-5"></i><span>기구 검색 가이드</span>
       </a>
-      <a href="#" id="nav-desktop-settings" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
-        <i data-lucide="settings" class="w-5 h-5"></i>
-        <span>설정</span>
+      <a href="#" data-nav="settings" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-surface-500 hover:bg-surface-50 hover:text-surface-700 font-medium text-sm transition-all">
+        <i data-lucide="settings" class="w-5 h-5"></i><span>설정</span>
       </a>
     </nav>
-
-    <!-- Sidebar Footer -->
     <div class="px-4 py-4 border-t border-surface-100">
-      <div class="flex items-center gap-3 px-3 py-2">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-sm font-bold">김</div>
+      <div class="flex items-center gap-3 px-3 py-2 cursor-pointer hover:bg-surface-50 rounded-xl transition-colors" data-nav="settings">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-sm font-bold" id="sidebar-avatar">김</div>
         <div class="flex-1 min-w-0">
-          <p class="text-sm font-semibold text-surface-800 truncate">김민준</p>
-          <p class="text-xs text-surface-400 truncate">minjun@korea.ac.kr</p>
+          <p class="text-sm font-semibold text-surface-800 truncate" id="sidebar-name">김민준</p>
+          <p class="text-xs text-surface-400 truncate" id="sidebar-email">minjun@korea.ac.kr</p>
         </div>
         <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
       </div>
@@ -290,15 +363,11 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <!-- Notification Bell -->
           <button id="btn-notification" class="relative p-2 rounded-xl hover:bg-surface-100 transition-colors" aria-label="알림">
             <i data-lucide="bell" class="w-5 h-5 text-surface-500"></i>
             <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-accent-rose rounded-full animate-pulse-soft"></span>
           </button>
-          <!-- Profile Avatar -->
-          <button id="btn-profile" class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-xs font-bold" aria-label="프로필">
-            김
-          </button>
+          <button id="btn-profile" class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-xs font-bold" aria-label="프로필">김</button>
         </div>
       </div>
     </header>
@@ -306,39 +375,37 @@
     <!-- ========== DESKTOP HEADER ========== -->
     <header class="hidden lg:flex items-center justify-between px-8 py-6">
       <div>
-        <p class="text-sm text-surface-400 font-medium">안녕하세요, 김민준님 👋</p>
-        <h2 class="text-2xl font-bold text-surface-900 mt-0.5">오늘도 함께 운동해볼까요?</h2>
+        <p class="text-sm text-surface-400 font-medium" id="desktop-greeting">안녕하세요, 김민준님 👋</p>
+        <h2 class="text-2xl font-bold text-surface-900 mt-0.5" id="desktop-title">오늘도 함께 운동해볼까요?</h2>
       </div>
       <div class="flex items-center gap-3">
-        <button id="btn-desktop-notification" class="relative p-2.5 rounded-xl hover:bg-surface-100 transition-colors border border-surface-200" aria-label="알림">
+        <button class="relative p-2.5 rounded-xl hover:bg-surface-100 transition-colors border border-surface-200" aria-label="알림">
           <i data-lucide="bell" class="w-5 h-5 text-surface-500"></i>
           <span class="absolute top-2 right-2 w-2 h-2 bg-accent-rose rounded-full animate-pulse-soft"></span>
         </button>
       </div>
     </header>
 
-    <!-- ========== CONTENT SECTIONS ========== -->
-    <div class="px-5 lg:px-8 space-y-5 lg:space-y-6 animate-fade-in">
+    <!-- ======================================== -->
+    <!--          VIEW: HOME DASHBOARD            -->
+    <!-- ======================================== -->
+    <div id="view-home" class="view-container active px-5 lg:px-8 space-y-5 lg:space-y-6">
 
-      <!-- ===== GREETING + CONGESTION CHIP (Mobile) ===== -->
-      <section class="lg:hidden animate-slide-up" style="animation-delay: 0.05s; opacity: 0;">
+      <!-- Greeting + Congestion (Mobile) -->
+      <section class="lg:hidden">
         <p class="text-sm text-surface-400 font-medium">안녕하세요, 김민준님 👋</p>
         <h2 class="text-xl font-bold text-surface-900 mt-0.5">오늘도 함께 운동해볼까요?</h2>
-
-        <!-- 학내 체육관 혼잡도 Chip (FR-3.4) -->
         <div class="mt-3 flex items-center gap-2">
-          <div id="chip-congestion" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold cursor-pointer hover:bg-emerald-100 transition-colors">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold cursor-pointer hover:bg-emerald-100 transition-colors">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-soft"></span>
-            <span>학내 체육관</span>
-            <span class="text-emerald-500 font-bold">여유</span>
-            <span class="text-emerald-400">· 12명 이용 중</span>
+            <span>학내 체육관</span><span class="text-emerald-500 font-bold">여유</span><span class="text-emerald-400">· 12명 이용 중</span>
           </div>
         </div>
       </section>
 
-      <!-- ===== DESKTOP CONGESTION CHIP ===== -->
-      <section class="hidden lg:block animate-slide-up" style="animation-delay: 0.05s; opacity: 0;">
-        <div id="chip-congestion-desktop" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold cursor-pointer hover:bg-emerald-100 transition-colors">
+      <!-- Desktop Congestion -->
+      <section class="hidden lg:block">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-semibold cursor-pointer hover:bg-emerald-100 transition-colors">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse-soft"></span>
           <i data-lucide="map-pin" class="w-4 h-4"></i>
           <span>고려대학교 체육관</span>
@@ -347,29 +414,22 @@
         </div>
       </section>
 
-      <!-- ===== AI QUICK START CARD (FR-2.1) ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.1s; opacity: 0;">
-        <div id="card-ai-start" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-5 lg:p-7 text-white shadow-glow-brand card-interactive cursor-pointer">
-          <!-- Decorative blobs -->
+      <!-- AI Quick Start Card -->
+      <section>
+        <div id="card-ai-start" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-5 lg:p-7 text-white shadow-glow-brand card-interactive cursor-pointer" onclick="App.navigate('ai')">
           <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10 blur-2xl"></div>
           <div class="absolute bottom-0 left-0 w-32 h-32 rounded-full bg-accent-violet/20 blur-3xl"></div>
-
           <div class="relative z-10 flex items-start justify-between">
             <div class="flex-1">
               <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-semibold mb-3">
-                <i data-lucide="sparkles" class="w-3 h-3"></i>
-                AI 에이전트
+                <i data-lucide="sparkles" class="w-3 h-3"></i> AI 에이전트
               </div>
               <h3 class="text-lg lg:text-xl font-bold leading-snug">공강 시간에 딱 맞는<br>운동 루틴 만들어 볼까요?</h3>
               <p class="text-sm text-white/70 mt-2 leading-relaxed">장소와 가용 시간만 알려주면<br class="lg:hidden">AI가 최적의 루틴을 추천해 드려요</p>
-
-              <button id="btn-ai-start" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-brand-700 text-sm font-bold hover:bg-white/90 active:scale-95 transition-all shadow-lg">
-                <i data-lucide="play" class="w-4 h-4"></i>
-                지금 시작하기
+              <button class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-brand-700 text-sm font-bold hover:bg-white/90 active:scale-95 transition-all shadow-lg" onclick="event.stopPropagation(); App.navigate('ai')">
+                <i data-lucide="play" class="w-4 h-4"></i> 지금 시작하기
               </button>
             </div>
-
-            <!-- Illustration area -->
             <div class="hidden sm:flex items-center justify-center w-28 h-28 lg:w-36 lg:h-36 rounded-2xl bg-white/10 ml-4 animate-float">
               <i data-lucide="brain" class="w-14 h-14 lg:w-20 lg:h-20 text-white/60"></i>
             </div>
@@ -377,27 +437,24 @@
         </div>
       </section>
 
-      <!-- ===== QUICK STATS ROW ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.15s; opacity: 0;">
+      <!-- Quick Stats -->
+      <section>
         <div class="grid grid-cols-3 gap-3 lg:gap-4">
-          <!-- Stat: 이번 주 운동 -->
-          <div id="stat-weekly" class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
             <div class="w-12 h-12 lg:w-14 lg:h-14 mx-auto rounded-2xl bg-brand-50 flex items-center justify-center mb-2">
               <i data-lucide="flame" class="w-6 h-6 lg:w-7 lg:h-7 text-brand-500"></i>
             </div>
-            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900">4<span class="text-base lg:text-lg font-semibold text-surface-400">회</span></p>
+            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900" id="stat-weekly-count">4<span class="text-base lg:text-lg font-semibold text-surface-400">회</span></p>
             <p class="text-[11px] lg:text-xs text-surface-400 mt-0.5 font-medium">이번 주 운동</p>
           </div>
-          <!-- Stat: 총 볼륨 -->
-          <div id="stat-volume" class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
             <div class="w-12 h-12 lg:w-14 lg:h-14 mx-auto rounded-2xl bg-accent-lime/10 flex items-center justify-center mb-2">
               <i data-lucide="trending-up" class="w-6 h-6 lg:w-7 lg:h-7 text-lime-500"></i>
             </div>
-            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900">12.4<span class="text-base lg:text-lg font-semibold text-surface-400">t</span></p>
+            <p class="text-2xl lg:text-3xl font-extrabold text-surface-900" id="stat-volume-total">12.4<span class="text-base lg:text-lg font-semibold text-surface-400">t</span></p>
             <p class="text-[11px] lg:text-xs text-surface-400 mt-0.5 font-medium">주간 총 볼륨</p>
           </div>
-          <!-- Stat: 연속 기록 -->
-          <div id="stat-streak" class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-card card-interactive text-center">
             <div class="w-12 h-12 lg:w-14 lg:h-14 mx-auto rounded-2xl bg-amber-50 flex items-center justify-center mb-2">
               <i data-lucide="zap" class="w-6 h-6 lg:w-7 lg:h-7 text-amber-500"></i>
             </div>
@@ -407,72 +464,16 @@
         </div>
       </section>
 
-      <!-- ===== WEEKLY CALENDAR STRIP (FR-4.2) ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.2s; opacity: 0;">
+      <!-- Weekly Calendar Strip -->
+      <section>
         <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-card">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-surface-800">
-              <span class="text-surface-400 font-medium">7월</span> 3주차
-            </h3>
-            <a href="#" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">전체 보기 →</a>
+            <h3 class="text-sm font-bold text-surface-800"><span class="text-surface-400 font-medium">7월</span> 3주차</h3>
+            <a href="#" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors" onclick="event.preventDefault(); App.navigate('routine')">전체 보기 →</a>
           </div>
-
           <div id="calendar-strip" class="grid grid-cols-7 gap-1.5 lg:gap-2">
-            <!-- Mon -->
-            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
-              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">월</span>
-              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">14</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
-                <i data-lucide="check" class="w-3 h-3 text-white"></i>
-              </div>
-            </div>
-            <!-- Tue -->
-            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
-              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">화</span>
-              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">15</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
-                <i data-lucide="check" class="w-3 h-3 text-white"></i>
-              </div>
-            </div>
-            <!-- Wed -->
-            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
-              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">수</span>
-              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">16</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-surface-200 flex items-center justify-center">
-                <i data-lucide="minus" class="w-3 h-3 text-surface-400"></i>
-              </div>
-            </div>
-            <!-- Thu -->
-            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors">
-              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">목</span>
-              <span class="text-sm lg:text-base font-bold text-surface-700 mt-0.5">17</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
-                <i data-lucide="check" class="w-3 h-3 text-white"></i>
-              </div>
-            </div>
-            <!-- Fri (Today) -->
-            <div class="flex flex-col items-center py-2 rounded-xl bg-brand-50 border-2 border-brand-300 cursor-pointer">
-              <span class="text-[10px] lg:text-xs text-brand-500 font-bold">금</span>
-              <span class="text-sm lg:text-base font-extrabold text-brand-700 mt-0.5">18</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center">
-                <i data-lucide="check" class="w-3 h-3 text-white"></i>
-              </div>
-            </div>
-            <!-- Sat -->
-            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors opacity-50">
-              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">토</span>
-              <span class="text-sm lg:text-base font-bold text-surface-400 mt-0.5">19</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-surface-100"></div>
-            </div>
-            <!-- Sun -->
-            <div class="flex flex-col items-center py-2 rounded-xl cursor-pointer hover:bg-surface-50 transition-colors opacity-50">
-              <span class="text-[10px] lg:text-xs text-surface-400 font-medium">일</span>
-              <span class="text-sm lg:text-base font-bold text-surface-400 mt-0.5">20</span>
-              <div class="w-5 h-5 mt-1 rounded-full bg-surface-100"></div>
-            </div>
+            <!-- JS fills this -->
           </div>
-
-          <!-- Weekly progress -->
           <div class="mt-4 pt-3 border-t border-surface-100">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="text-surface-500 font-medium">주간 목표 달성률</span>
@@ -485,15 +486,13 @@
         </div>
       </section>
 
-      <!-- ===== TODAY'S SESSION CARD ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.25s; opacity: 0;">
+      <!-- Today's Session Card -->
+      <section>
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-base lg:text-lg font-bold text-surface-900">오늘의 세션</h3>
           <span class="text-xs text-surface-400 font-medium">완료됨 ✅</span>
         </div>
-
-        <div id="card-today-session" class="bg-white rounded-2xl overflow-hidden shadow-card card-interactive">
-          <!-- Session header -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-card card-interactive">
           <div class="px-5 py-4 border-b border-surface-100 flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-violet/20 to-brand-100 flex items-center justify-center">
@@ -505,103 +504,56 @@
               </div>
             </div>
             <div class="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-xs font-bold">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-              완료
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 완료
             </div>
           </div>
-
-          <!-- Exercise list -->
           <div class="px-5 py-3 space-y-2.5">
             <div class="flex items-center justify-between py-1.5">
               <div class="flex items-center gap-3">
                 <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">1</span>
-                <div>
-                  <p class="text-sm font-semibold text-surface-700">벤치프레스</p>
-                  <p class="text-[11px] text-surface-400">4세트 · 60kg · 8~10회</p>
-                </div>
+                <div><p class="text-sm font-semibold text-surface-700">벤치프레스</p><p class="text-[11px] text-surface-400">4세트 · 60kg · 8~10회</p></div>
               </div>
-              <div class="flex items-center gap-0.5">
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-              </div>
+              <div class="flex items-center gap-0.5"><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div></div>
             </div>
-
             <div class="flex items-center justify-between py-1.5">
               <div class="flex items-center gap-3">
                 <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">2</span>
-                <div>
-                  <p class="text-sm font-semibold text-surface-700">인클라인 덤벨 프레스</p>
-                  <p class="text-[11px] text-surface-400">3세트 · 20kg · 10~12회</p>
-                </div>
+                <div><p class="text-sm font-semibold text-surface-700">인클라인 덤벨 프레스</p><p class="text-[11px] text-surface-400">3세트 · 20kg · 10~12회</p></div>
               </div>
-              <div class="flex items-center gap-0.5">
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-              </div>
+              <div class="flex items-center gap-0.5"><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div></div>
             </div>
-
             <div class="flex items-center justify-between py-1.5">
               <div class="flex items-center gap-3">
                 <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">3</span>
-                <div>
-                  <p class="text-sm font-semibold text-surface-700">케이블 플라이</p>
-                  <p class="text-[11px] text-surface-400">3세트 · 15kg · 12~15회</p>
-                </div>
+                <div><p class="text-sm font-semibold text-surface-700">케이블 플라이</p><p class="text-[11px] text-surface-400">3세트 · 15kg · 12~15회</p></div>
               </div>
-              <div class="flex items-center gap-0.5">
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-              </div>
+              <div class="flex items-center gap-0.5"><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div></div>
             </div>
-
             <div class="flex items-center justify-between py-1.5">
               <div class="flex items-center gap-3">
                 <span class="w-6 h-6 rounded-lg bg-brand-50 flex items-center justify-center text-[10px] font-bold text-brand-500">4</span>
-                <div>
-                  <p class="text-sm font-semibold text-surface-700">트라이셉스 푸시다운</p>
-                  <p class="text-[11px] text-surface-400">3세트 · 25kg · 12회</p>
-                </div>
+                <div><p class="text-sm font-semibold text-surface-700">트라이셉스 푸시다운</p><p class="text-[11px] text-surface-400">3세트 · 25kg · 12회</p></div>
               </div>
-              <div class="flex items-center gap-0.5">
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-                <div class="w-2 h-2 rounded-full bg-brand-400"></div>
-              </div>
+              <div class="flex items-center gap-0.5"><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div><div class="w-2 h-2 rounded-full bg-brand-400"></div></div>
             </div>
           </div>
-
-          <!-- Session summary footer -->
           <div class="px-5 py-3 bg-surface-50 border-t border-surface-100 flex items-center justify-between">
             <div class="flex items-center gap-4">
-              <div class="text-center">
-                <p class="text-xs text-surface-400">총 볼륨</p>
-                <p class="text-sm font-bold text-surface-800">3,240 kg</p>
-              </div>
+              <div class="text-center"><p class="text-xs text-surface-400">총 볼륨</p><p class="text-sm font-bold text-surface-800">3,240 kg</p></div>
               <div class="w-px h-6 bg-surface-200"></div>
-              <div class="text-center">
-                <p class="text-xs text-surface-400">소모 칼로리</p>
-                <p class="text-sm font-bold text-surface-800">~286 kcal</p>
-              </div>
+              <div class="text-center"><p class="text-xs text-surface-400">소모 칼로리</p><p class="text-sm font-bold text-surface-800">~286 kcal</p></div>
             </div>
-            <button id="btn-session-detail" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">
-              상세 보기 →
-            </button>
+            <button class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">상세 보기 →</button>
           </div>
         </div>
       </section>
 
-      <!-- ===== GROWTH BADGE (FR-4.3) ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.3s; opacity: 0;">
-        <div id="card-growth" class="relative overflow-hidden bg-gradient-to-r from-amber-50 to-amber-100/50 border border-amber-200/60 rounded-2xl p-4 lg:p-5 card-interactive cursor-pointer">
+      <!-- Growth Badge -->
+      <section>
+        <div class="relative overflow-hidden bg-gradient-to-r from-amber-50 to-amber-100/50 border border-amber-200/60 rounded-2xl p-4 lg:p-5 card-interactive cursor-pointer">
           <div class="absolute -top-6 -right-4 w-24 h-24 rounded-full bg-amber-300/10 blur-xl"></div>
           <div class="relative flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-amber-200/50 flex items-center justify-center animate-bounce-in" style="animation-delay: 0.5s; opacity: 0;">
-              <span class="text-2xl">🏆</span>
-            </div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-200/50 flex items-center justify-center"><span class="text-2xl">🏆</span></div>
             <div class="flex-1">
               <div class="flex items-center gap-2 mb-0.5">
                 <h4 class="text-sm font-bold text-amber-900">새로운 성장 배지!</h4>
@@ -614,176 +566,371 @@
         </div>
       </section>
 
-      <!-- ===== MY ROUTINES (FR-4.1) ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.35s; opacity: 0;">
+      <!-- My Routines -->
+      <section>
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-base lg:text-lg font-bold text-surface-900">내 루틴 보관함</h3>
-          <a href="#" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors">전체 보기 →</a>
+          <a href="#" class="text-xs text-brand-500 font-semibold hover:text-brand-600 transition-colors" onclick="event.preventDefault(); App.navigate('routine')">전체 보기 →</a>
         </div>
-
-        <div class="flex gap-3 overflow-x-auto scroll-hide pb-1 stagger-children">
-          <!-- Routine Card 1 -->
-          <div id="routine-1" class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer animate-slide-in-right" style="opacity: 0;">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center mb-3">
-              <i data-lucide="dumbbell" class="w-5 h-5 text-brand-600"></i>
-            </div>
-            <h4 class="text-sm font-bold text-surface-800 leading-snug">월요일 상체<br class="lg:hidden">루틴</h4>
+        <div class="flex gap-3 overflow-x-auto scroll-hide pb-1">
+          <div class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer" onclick="App.navigate('routine')">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center mb-3"><i data-lucide="dumbbell" class="w-5 h-5 text-brand-600"></i></div>
+            <h4 class="text-sm font-bold text-surface-800 leading-snug">월요일 상체 루틴</h4>
             <p class="text-[11px] text-surface-400 mt-1">5종목 · 약 50분</p>
-            <div class="flex items-center gap-1 mt-2.5">
-              <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-500 text-[10px] font-semibold">가슴</span>
-              <span class="px-2 py-0.5 rounded-md bg-accent-violet/10 text-violet-500 text-[10px] font-semibold">삼두</span>
-            </div>
+            <div class="flex items-center gap-1 mt-2.5"><span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-500 text-[10px] font-semibold">가슴</span><span class="px-2 py-0.5 rounded-md bg-accent-violet/10 text-violet-500 text-[10px] font-semibold">삼두</span></div>
           </div>
-
-          <!-- Routine Card 2 -->
-          <div id="routine-2" class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer animate-slide-in-right" style="opacity: 0;">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center mb-3">
-              <i data-lucide="footprints" class="w-5 h-5 text-emerald-600"></i>
-            </div>
-            <h4 class="text-sm font-bold text-surface-800 leading-snug">수요일 하체<br class="lg:hidden">루틴</h4>
+          <div class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer" onclick="App.navigate('routine')">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-center justify-center mb-3"><i data-lucide="footprints" class="w-5 h-5 text-emerald-600"></i></div>
+            <h4 class="text-sm font-bold text-surface-800 leading-snug">수요일 하체 루틴</h4>
             <p class="text-[11px] text-surface-400 mt-1">4종목 · 약 45분</p>
-            <div class="flex items-center gap-1 mt-2.5">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-500 text-[10px] font-semibold">대퇴사두</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-500 text-[10px] font-semibold">햄스트링</span>
-            </div>
+            <div class="flex items-center gap-1 mt-2.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-500 text-[10px] font-semibold">대퇴사두</span><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-500 text-[10px] font-semibold">햄스트링</span></div>
           </div>
-
-          <!-- Routine Card 3 -->
-          <div id="routine-3" class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer animate-slide-in-right" style="opacity: 0;">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center mb-3">
-              <i data-lucide="home" class="w-5 h-5 text-rose-500"></i>
-            </div>
-            <h4 class="text-sm font-bold text-surface-800 leading-snug">공강 자취방<br class="lg:hidden">홈트</h4>
+          <div class="flex-none w-48 lg:w-56 bg-white rounded-2xl p-4 shadow-card card-interactive cursor-pointer" onclick="App.navigate('routine')">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-100 to-rose-200 flex items-center justify-center mb-3"><i data-lucide="home" class="w-5 h-5 text-rose-500"></i></div>
+            <h4 class="text-sm font-bold text-surface-800 leading-snug">공강 자취방 홈트</h4>
             <p class="text-[11px] text-surface-400 mt-1">6종목 · 약 30분</p>
-            <div class="flex items-center gap-1 mt-2.5">
-              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-500 text-[10px] font-semibold">맨몸</span>
-              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-500 text-[10px] font-semibold">전신</span>
-            </div>
+            <div class="flex items-center gap-1 mt-2.5"><span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-500 text-[10px] font-semibold">맨몸</span><span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-500 text-[10px] font-semibold">전신</span></div>
           </div>
-
-          <!-- Add New Routine -->
-          <div id="routine-add" class="flex-none w-48 lg:w-56 bg-surface-50 rounded-2xl p-4 border-2 border-dashed border-surface-200 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-100 hover:border-surface-300 transition-all card-interactive animate-slide-in-right" style="opacity: 0;">
-            <div class="w-10 h-10 rounded-xl bg-white border border-surface-200 flex items-center justify-center mb-2">
-              <i data-lucide="plus" class="w-5 h-5 text-surface-400"></i>
-            </div>
+          <div class="flex-none w-48 lg:w-56 bg-surface-50 rounded-2xl p-4 border-2 border-dashed border-surface-200 flex flex-col items-center justify-center cursor-pointer hover:bg-surface-100 hover:border-surface-300 transition-all card-interactive" onclick="App.navigate('routine')">
+            <div class="w-10 h-10 rounded-xl bg-white border border-surface-200 flex items-center justify-center mb-2"><i data-lucide="plus" class="w-5 h-5 text-surface-400"></i></div>
             <p class="text-xs font-semibold text-surface-400">새 루틴 추가</p>
           </div>
         </div>
       </section>
 
-      <!-- ===== VOLUME GROWTH CHART (FR-4.3) ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.4s; opacity: 0;">
+      <!-- Volume Growth Chart -->
+      <section>
         <div class="bg-white rounded-2xl p-5 lg:p-6 shadow-card">
           <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="text-base font-bold text-surface-900">성장 트래킹</h3>
-              <p class="text-xs text-surface-400 mt-0.5">주간 총 운동 볼륨 변화</p>
-            </div>
+            <div><h3 class="text-base font-bold text-surface-900">성장 트래킹</h3><p class="text-xs text-surface-400 mt-0.5">주간 총 운동 볼륨 변화</p></div>
             <div class="flex items-center gap-1 bg-surface-50 rounded-lg p-0.5">
-              <button id="btn-chart-weekly" class="px-3 py-1 rounded-md bg-white text-xs font-semibold text-surface-700 shadow-sm">주간</button>
-              <button id="btn-chart-monthly" class="px-3 py-1 rounded-md text-xs font-medium text-surface-400 hover:text-surface-600 transition-colors">월간</button>
+              <button class="chart-toggle px-3 py-1 rounded-md bg-white text-xs font-semibold text-surface-700 shadow-sm" data-period="weekly">주간</button>
+              <button class="chart-toggle px-3 py-1 rounded-md text-xs font-medium text-surface-400 hover:text-surface-600 transition-colors" data-period="monthly">월간</button>
             </div>
           </div>
-
-          <!-- Simple bar chart visualization -->
           <div class="flex items-end justify-between gap-2 h-36 lg:h-44 px-1">
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-surface-200 transition-all duration-700" style="height: 45%;"></div>
-              <span class="text-[10px] text-surface-400 font-medium">1주</span>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-surface-200 transition-all duration-700" style="height: 55%;"></div>
-              <span class="text-[10px] text-surface-400 font-medium">2주</span>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-brand-300 transition-all duration-700" style="height: 60%;"></div>
-              <span class="text-[10px] text-surface-400 font-medium">3주</span>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-brand-400 transition-all duration-700" style="height: 72%;"></div>
-              <span class="text-[10px] text-surface-400 font-medium">4주</span>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-brand-400 transition-all duration-700" style="height: 68%;"></div>
-              <span class="text-[10px] text-surface-400 font-medium">5주</span>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-brand-500 transition-all duration-700" style="height: 85%;"></div>
-              <span class="text-[10px] text-surface-400 font-medium">6주</span>
-            </div>
-            <div class="flex flex-col items-center gap-1 flex-1">
-              <div class="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-brand-400 transition-all duration-700 relative" style="height: 95%;">
-                <span class="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-brand-600">12.4t</span>
-              </div>
-              <span class="text-[10px] text-brand-500 font-bold">이번주</span>
-            </div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-surface-200 transition-all duration-700" style="height:45%"></div><span class="text-[10px] text-surface-400 font-medium">1주</span></div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-surface-200 transition-all duration-700" style="height:55%"></div><span class="text-[10px] text-surface-400 font-medium">2주</span></div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-brand-300 transition-all duration-700" style="height:60%"></div><span class="text-[10px] text-surface-400 font-medium">3주</span></div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-brand-400 transition-all duration-700" style="height:72%"></div><span class="text-[10px] text-surface-400 font-medium">4주</span></div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-brand-400 transition-all duration-700" style="height:68%"></div><span class="text-[10px] text-surface-400 font-medium">5주</span></div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-brand-500 transition-all duration-700" style="height:85%"></div><span class="text-[10px] text-surface-400 font-medium">6주</span></div>
+            <div class="flex flex-col items-center gap-1 flex-1"><div class="w-full rounded-t-lg bg-gradient-to-t from-brand-500 to-brand-400 transition-all duration-700 relative" style="height:95%"><span class="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] font-bold text-brand-600">12.4t</span></div><span class="text-[10px] text-brand-500 font-bold">이번주</span></div>
           </div>
-
-          <!-- Growth indicator -->
           <div class="mt-4 pt-3 border-t border-surface-100 flex items-center gap-2">
-            <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-xs font-bold">
-              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
-              +12%
-            </div>
+            <div class="flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-600 text-xs font-bold"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> +12%</div>
             <span class="text-xs text-surface-400">지난 주 대비 볼륨이 증가했어요!</span>
           </div>
         </div>
       </section>
 
-      <!-- ===== EQUIPMENT SEARCH QUICK ACCESS (FR-3.1) ===== -->
-      <section class="animate-slide-up" style="animation-delay: 0.45s; opacity: 0;">
-        <div id="card-search-equipment" class="bg-white rounded-2xl p-5 lg:p-6 shadow-card card-interactive">
+      <!-- Equipment Search Quick -->
+      <section>
+        <div class="bg-white rounded-2xl p-5 lg:p-6 shadow-card card-interactive cursor-pointer" onclick="App.navigate('search')">
           <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center">
-              <i data-lucide="scan-search" class="w-6 h-6 text-surface-500"></i>
-            </div>
-            <div class="flex-1">
-              <h4 class="text-sm font-bold text-surface-800">기구 사용법이 궁금하다면?</h4>
-              <p class="text-xs text-surface-400 mt-0.5">헬스장 기구 이름을 검색해 보세요</p>
-            </div>
+            <div class="w-12 h-12 rounded-2xl bg-surface-100 flex items-center justify-center"><i data-lucide="scan-search" class="w-6 h-6 text-surface-500"></i></div>
+            <div class="flex-1"><h4 class="text-sm font-bold text-surface-800">기구 사용법이 궁금하다면?</h4><p class="text-xs text-surface-400 mt-0.5">헬스장 기구 이름을 검색해 보세요</p></div>
             <i data-lucide="arrow-right" class="w-5 h-5 text-surface-300"></i>
-          </div>
-
-          <!-- Search input preview -->
-          <div class="mt-4 flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-50 border border-surface-200">
-            <i data-lucide="search" class="w-4 h-4 text-surface-300"></i>
-            <input
-              id="input-search-equipment"
-              type="text"
-              placeholder="예: 렛풀다운, 레그프레스, 케이블 머신..."
-              class="flex-1 bg-transparent text-sm text-surface-700 placeholder:text-surface-300 outline-none"
-              readonly
-            />
-          </div>
-
-          <!-- Popular searches -->
-          <div class="mt-3 flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">🔥 렛풀다운</span>
-            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">레그프레스</span>
-            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">체스트프레스</span>
-            <span class="px-2.5 py-1 rounded-lg bg-surface-50 text-[11px] text-surface-500 font-medium cursor-pointer hover:bg-surface-100 transition-colors">스미스 머신</span>
           </div>
         </div>
       </section>
 
-      <!-- ===== ROUTINE SHARE CTA (FR-4.4) ===== -->
-      <section class="animate-slide-up mb-4" style="animation-delay: 0.5s; opacity: 0;">
-        <div id="card-share" class="relative overflow-hidden bg-gradient-to-br from-violet-50 via-violet-100/50 to-brand-50 border border-violet-200/60 rounded-2xl p-5 lg:p-6 card-interactive cursor-pointer">
+      <!-- Routine Share CTA -->
+      <section class="mb-4">
+        <div class="relative overflow-hidden bg-gradient-to-br from-violet-50 via-violet-100/50 to-brand-50 border border-violet-200/60 rounded-2xl p-5 lg:p-6 card-interactive cursor-pointer" onclick="App.openShareModal()">
           <div class="absolute -bottom-6 -right-6 w-32 h-32 rounded-full bg-accent-violet/10 blur-2xl"></div>
           <div class="relative flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-violet-200/50 flex items-center justify-center">
-              <i data-lucide="share-2" class="w-6 h-6 text-violet-600"></i>
-            </div>
-            <div class="flex-1">
-              <h4 class="text-sm font-bold text-violet-900">친구에게 내 루틴을 공유해 보세요!</h4>
-              <p class="text-xs text-violet-600/70 mt-0.5 leading-relaxed">카카오톡, 에브리타임으로 링크 공유 가능</p>
-            </div>
+            <div class="w-12 h-12 rounded-2xl bg-violet-200/50 flex items-center justify-center"><i data-lucide="share-2" class="w-6 h-6 text-violet-600"></i></div>
+            <div class="flex-1"><h4 class="text-sm font-bold text-violet-900">친구에게 내 루틴을 공유해 보세요!</h4><p class="text-xs text-violet-600/70 mt-0.5 leading-relaxed">카카오톡, 에브리타임으로 링크 공유 가능</p></div>
             <i data-lucide="chevron-right" class="w-5 h-5 text-violet-300"></i>
           </div>
         </div>
       </section>
 
-    </div><!-- end content sections -->
+    </div><!-- end view-home -->
+
+    <!-- ======================================== -->
+    <!--          VIEW: AI AGENT                  -->
+    <!-- ======================================== -->
+    <div id="view-ai" class="view-container px-5 lg:px-8 space-y-5">
+
+      <!-- AI Routine Generator Form -->
+      <div id="ai-form-section">
+        <section class="mb-2">
+          <h2 class="text-xl font-bold text-surface-900">AI 루틴 생성</h2>
+          <p class="text-sm text-surface-400 mt-0.5">조건을 입력하면 맞춤 루틴을 추천해 드려요</p>
+        </section>
+
+        <section class="bg-white rounded-2xl p-5 shadow-card space-y-5">
+          <!-- Time -->
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-2 block">⏱️ 가용 시간</label>
+            <div class="flex flex-wrap gap-2" id="time-chips">
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="20">20분</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="30">30분</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 selected" data-value="45">45분</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="60">60분</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="90">90분</button>
+            </div>
+          </div>
+          <!-- Place -->
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-2 block">📍 운동 장소</label>
+            <div class="flex flex-wrap gap-2" id="ai-place-chips">
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 selected" data-value="gym">🏋️ 학교 헬스장</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="home">🏠 자취방 홈트</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="outside">🌳 야외 운동</button>
+            </div>
+          </div>
+          <!-- Focus -->
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-2 block">🎯 운동 부위</label>
+            <div class="flex flex-wrap gap-2" id="focus-chips">
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600 selected" data-value="chest">가슴</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="back">등</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="legs">하체</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="shoulder">어깨</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="arms">팔</button>
+              <button class="chip-select px-4 py-2.5 rounded-xl border-2 border-surface-200 text-sm font-semibold text-surface-600" data-value="core">코어</button>
+            </div>
+          </div>
+          <button id="btn-generate-routine" class="w-full py-3.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 active:scale-[0.98] transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i> AI 루틴 생성하기
+          </button>
+        </section>
+      </div>
+
+      <!-- AI Loading State -->
+      <div id="ai-loading-section" class="hidden">
+        <div class="bg-white rounded-2xl p-8 shadow-card text-center">
+          <div class="w-20 h-20 mx-auto rounded-full animated-gradient flex items-center justify-center mb-4 animate-pulse-soft">
+            <i data-lucide="brain" class="w-10 h-10 text-white"></i>
+          </div>
+          <h3 class="text-lg font-bold text-surface-900">루틴을 생성하고 있어요...</h3>
+          <p class="text-sm text-surface-400 mt-1">AI가 최적의 운동 조합을 분석 중입니다</p>
+          <div class="mt-4 w-48 mx-auto h-1.5 bg-surface-100 rounded-full overflow-hidden">
+            <div class="h-full rounded-full bg-brand-500 animate-shimmer shimmer-bg" style="width:100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Result + Session -->
+      <div id="ai-session-section" class="hidden space-y-4">
+        <!-- Session Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-surface-900" id="session-title">가슴 & 삼두 루틴</h2>
+            <p class="text-sm text-surface-400 mt-0.5" id="session-subtitle">학교 헬스장 · 약 45분</p>
+          </div>
+          <button id="btn-end-session" class="px-4 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 transition-colors">세션 종료</button>
+        </div>
+
+        <!-- Timer Display -->
+        <div id="rest-timer-section" class="hidden">
+          <div class="bg-gradient-to-br from-brand-600 to-brand-800 rounded-2xl p-6 text-center text-white shadow-glow-brand">
+            <p class="text-xs font-semibold text-white/60 uppercase tracking-wider mb-2">휴식 타이머</p>
+            <div class="relative w-32 h-32 mx-auto mb-3">
+              <svg class="timer-ring w-full h-full" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                <circle id="timer-progress" cx="60" cy="60" r="54" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="339.292" stroke-dashoffset="0"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="timer-display" class="text-4xl font-extrabold tabular-nums">60</span>
+              </div>
+            </div>
+            <p class="text-sm text-white/70">다음 세트 준비해주세요</p>
+            <button id="btn-skip-timer" class="mt-3 px-5 py-2 rounded-lg bg-white/20 text-sm font-semibold hover:bg-white/30 transition-colors">건너뛰기</button>
+          </div>
+        </div>
+
+        <!-- Exercise List -->
+        <div id="session-exercise-list" class="space-y-3">
+          <!-- Dynamically filled -->
+        </div>
+
+        <!-- Session timer bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-card flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><i data-lucide="timer" class="w-5 h-5 text-brand-500"></i></div>
+            <div><p class="text-xs text-surface-400">경과 시간</p><p id="session-elapsed" class="text-lg font-bold text-surface-900 tabular-nums">00:00</p></div>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-surface-400">총 볼륨</p>
+            <p id="session-volume" class="text-lg font-bold text-brand-600 tabular-nums">0 kg</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end view-ai -->
+
+    <!-- ======================================== -->
+    <!--       VIEW: ROUTINE & DIARY              -->
+    <!-- ======================================== -->
+    <div id="view-routine" class="view-container px-5 lg:px-8 space-y-5">
+      <section>
+        <h2 class="text-xl font-bold text-surface-900">루틴 & 다이어리</h2>
+        <p class="text-sm text-surface-400 mt-0.5">나만의 루틴을 관리하고 운동 기록을 확인하세요</p>
+      </section>
+
+      <!-- Calendar -->
+      <section class="bg-white rounded-2xl p-5 shadow-card">
+        <div class="flex items-center justify-between mb-4">
+          <button id="btn-prev-month" class="p-1.5 rounded-lg hover:bg-surface-100 transition-colors"><i data-lucide="chevron-left" class="w-5 h-5 text-surface-400"></i></button>
+          <h3 id="calendar-month-label" class="text-base font-bold text-surface-900">2026년 7월</h3>
+          <button id="btn-next-month" class="p-1.5 rounded-lg hover:bg-surface-100 transition-colors"><i data-lucide="chevron-right" class="w-5 h-5 text-surface-400"></i></button>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center mb-2">
+          <span class="text-[10px] font-semibold text-red-400">일</span>
+          <span class="text-[10px] font-semibold text-surface-400">월</span>
+          <span class="text-[10px] font-semibold text-surface-400">화</span>
+          <span class="text-[10px] font-semibold text-surface-400">수</span>
+          <span class="text-[10px] font-semibold text-surface-400">목</span>
+          <span class="text-[10px] font-semibold text-surface-400">금</span>
+          <span class="text-[10px] font-semibold text-blue-400">토</span>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1">
+          <!-- JS fills -->
+        </div>
+        <!-- Selected day detail -->
+        <div id="calendar-detail" class="mt-4 pt-4 border-t border-surface-100 hidden">
+          <div class="flex items-center justify-between mb-2">
+            <h4 id="cal-detail-date" class="text-sm font-bold text-surface-800">7월 18일 금요일</h4>
+            <span id="cal-detail-badge" class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 text-[10px] font-bold">운동 완료</span>
+          </div>
+          <div id="cal-detail-body" class="space-y-2">
+            <!-- JS fills -->
+          </div>
+        </div>
+      </section>
+
+      <!-- My Routines Management -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-surface-900">내 커스텀 루틴</h3>
+          <button id="btn-add-routine" class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-600 text-xs font-bold hover:bg-brand-100 transition-colors">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> 새 루틴
+          </button>
+        </div>
+        <div id="routine-list" class="space-y-3">
+          <!-- JS fills -->
+        </div>
+      </section>
+
+      <!-- Add/Edit Routine Form (hidden) -->
+      <div id="routine-form-section" class="hidden">
+        <section class="bg-white rounded-2xl p-5 shadow-card space-y-4">
+          <h3 class="text-base font-bold text-surface-900">새 루틴 만들기</h3>
+          <div>
+            <label class="text-xs font-semibold text-surface-600 mb-1 block">루틴 이름</label>
+            <input id="routine-name-input" type="text" placeholder="예: 월요일 상체 루틴" class="w-full px-4 py-3 rounded-xl border-2 border-surface-200 text-sm text-surface-700 placeholder:text-surface-300 outline-none focus:border-brand-400 transition-colors" />
+          </div>
+          <div id="routine-exercise-inputs" class="space-y-2">
+            <!-- JS fills exercise input rows -->
+          </div>
+          <button id="btn-add-exercise-row" class="w-full py-2 rounded-xl border-2 border-dashed border-surface-200 text-xs font-semibold text-surface-400 hover:border-surface-300 hover:text-surface-500 transition-colors">+ 종목 추가</button>
+          <div class="flex gap-2">
+            <button id="btn-cancel-routine" class="flex-1 py-2.5 rounded-xl border border-surface-200 text-sm font-semibold text-surface-500 hover:bg-surface-50 transition-colors">취소</button>
+            <button id="btn-save-routine" class="flex-1 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700 active:scale-[0.98] transition-all">저장</button>
+          </div>
+        </section>
+      </div>
+    </div><!-- end view-routine -->
+
+    <!-- ======================================== -->
+    <!--       VIEW: EQUIPMENT SEARCH             -->
+    <!-- ======================================== -->
+    <div id="view-search" class="view-container px-5 lg:px-8 space-y-5">
+      <section>
+        <h2 class="text-xl font-bold text-surface-900">기구 검색 가이드</h2>
+        <p class="text-sm text-surface-400 mt-0.5">헬스장 기구의 사용법을 검색해보세요</p>
+      </section>
+
+      <!-- Search Input -->
+      <section class="sticky top-14 lg:top-0 z-20">
+        <div class="flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-white border-2 border-surface-200 shadow-card focus-within:border-brand-400 transition-colors">
+          <i data-lucide="search" class="w-5 h-5 text-surface-300"></i>
+          <input id="equip-search-input" type="text" placeholder="기구 이름을 입력하세요 (예: 렛풀다운)" class="flex-1 bg-transparent text-sm text-surface-700 placeholder:text-surface-300 outline-none" />
+          <button id="btn-clear-search" class="hidden p-1 rounded-lg hover:bg-surface-100 transition-colors"><i data-lucide="x" class="w-4 h-4 text-surface-400"></i></button>
+        </div>
+      </section>
+
+      <!-- Popular searches -->
+      <section>
+        <p class="text-xs font-semibold text-surface-500 mb-2">🔥 인기 검색</p>
+        <div class="flex flex-wrap gap-2" id="popular-searches">
+          <!-- JS fills -->
+        </div>
+      </section>
+
+      <!-- Search results -->
+      <section id="equip-results" class="space-y-3">
+        <!-- JS fills -->
+      </section>
+
+      <!-- All equipment categories -->
+      <section id="equip-categories">
+        <!-- JS fills -->
+      </section>
+    </div><!-- end view-search -->
+
+    <!-- ======================================== -->
+    <!--          VIEW: SETTINGS                  -->
+    <!-- ======================================== -->
+    <div id="view-settings" class="view-container px-5 lg:px-8 space-y-5">
+      <section>
+        <h2 class="text-xl font-bold text-surface-900">설정</h2>
+      </section>
+
+      <!-- Profile Card -->
+      <section class="bg-white rounded-2xl p-5 shadow-card">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-400 to-accent-violet flex items-center justify-center text-white text-2xl font-bold" id="settings-avatar">김</div>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-surface-900" id="settings-name">김민준</h3>
+            <p class="text-sm text-surface-400" id="settings-email">minjun@korea.ac.kr</p>
+            <div class="flex items-center gap-1 mt-1"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 text-[10px] font-bold">인증됨 ✓</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Options -->
+      <section class="bg-white rounded-2xl shadow-card divide-y divide-surface-100 overflow-hidden">
+        <div class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-50 transition-colors">
+          <div class="flex items-center gap-3"><i data-lucide="user" class="w-5 h-5 text-surface-400"></i><span class="text-sm font-medium text-surface-700">프로필 수정</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+        </div>
+        <div class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-50 transition-colors">
+          <div class="flex items-center gap-3"><i data-lucide="bell" class="w-5 h-5 text-surface-400"></i><span class="text-sm font-medium text-surface-700">알림 설정</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+        </div>
+        <div class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-50 transition-colors">
+          <div class="flex items-center gap-3"><i data-lucide="palette" class="w-5 h-5 text-surface-400"></i><span class="text-sm font-medium text-surface-700">테마 설정</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+        </div>
+        <div class="px-5 py-4 flex items-center justify-between cursor-pointer hover:bg-surface-50 transition-colors" id="btn-reset-onboarding">
+          <div class="flex items-center gap-3"><i data-lucide="refresh-cw" class="w-5 h-5 text-surface-400"></i><span class="text-sm font-medium text-surface-700">온보딩 재설정</span></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+        </div>
+      </section>
+
+      <!-- Onboarding Info -->
+      <section class="bg-white rounded-2xl p-5 shadow-card">
+        <h3 class="text-sm font-bold text-surface-800 mb-3">내 운동 프로필</h3>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs text-surface-400">운동 목적</span><span id="settings-goal" class="text-xs font-semibold text-surface-700">벌크업</span></div>
+          <div class="flex items-center justify-between"><span class="text-xs text-surface-400">선호 장소</span><span id="settings-place" class="text-xs font-semibold text-surface-700">학교 헬스장</span></div>
+          <div class="flex items-center justify-between"><span class="text-xs text-surface-400">운동 레벨</span><span id="settings-level" class="text-xs font-semibold text-surface-700">중급</span></div>
+        </div>
+      </section>
+
+      <!-- App info -->
+      <section class="text-center py-4 mb-4">
+        <p class="text-xs text-surface-300">Campus Fit v1.0.0</p>
+        <p class="text-xs text-surface-300 mt-0.5">© 2026 Campus Fit Team</p>
+        <button id="btn-logout" class="mt-3 px-5 py-2 rounded-xl border border-red-200 text-red-500 text-xs font-semibold hover:bg-red-50 transition-colors">로그아웃</button>
+      </section>
+    </div><!-- end view-settings -->
 
   </main>
 
@@ -792,32 +939,26 @@
   <!-- ============================================ -->
   <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-surface-200/60">
     <div class="max-w-md mx-auto flex items-center justify-around px-2 py-2">
-      <!-- Home -->
-      <a href="#" id="nav-home" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5 nav-active">
+      <a href="#" data-nav="home" class="btm-nav relative flex flex-col items-center gap-0.5 px-3 py-1.5 nav-active">
         <i data-lucide="home" class="w-5 h-5 text-brand-600"></i>
         <span class="text-[10px] font-bold text-brand-600">홈</span>
       </a>
-      <!-- AI Agent -->
-      <a href="#" id="nav-ai" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5">
+      <a href="#" data-nav="ai" class="btm-nav relative flex flex-col items-center gap-0.5 px-3 py-1.5">
         <i data-lucide="brain" class="w-5 h-5 text-surface-400"></i>
         <span class="text-[10px] font-medium text-surface-400">AI 에이전트</span>
       </a>
-      <!-- Center Action Button -->
-      <button id="nav-action" class="relative -mt-5 w-14 h-14 rounded-2xl animated-gradient flex items-center justify-center shadow-lg shadow-brand-500/25 active:scale-90 transition-transform" aria-label="운동 시작">
+      <button data-nav="ai" class="btm-nav-action relative -mt-5 w-14 h-14 rounded-2xl animated-gradient flex items-center justify-center shadow-lg shadow-brand-500/25 active:scale-90 transition-transform" aria-label="운동 시작">
         <i data-lucide="play" class="w-6 h-6 text-white"></i>
       </button>
-      <!-- Routine & Diary -->
-      <a href="#" id="nav-routine" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5">
+      <a href="#" data-nav="routine" class="btm-nav relative flex flex-col items-center gap-0.5 px-3 py-1.5">
         <i data-lucide="calendar-days" class="w-5 h-5 text-surface-400"></i>
         <span class="text-[10px] font-medium text-surface-400">루틴</span>
       </a>
-      <!-- Settings -->
-      <a href="#" id="nav-settings" class="relative flex flex-col items-center gap-0.5 px-3 py-1.5">
+      <a href="#" data-nav="settings" class="btm-nav relative flex flex-col items-center gap-0.5 px-3 py-1.5">
         <i data-lucide="settings" class="w-5 h-5 text-surface-400"></i>
         <span class="text-[10px] font-medium text-surface-400">설정</span>
       </a>
     </div>
-    <!-- Safe area spacer for notch devices -->
     <div class="h-[env(safe-area-inset-bottom)] bg-white/80"></div>
   </nav>
 
@@ -825,114 +966,887 @@
   <!-- SCRIPTS                                      -->
   <!-- ============================================ -->
   <script>
-    // Initialize Lucide icons
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
+  const App = (() => {
+    // ==================== DATA ====================
+    const EQUIPMENT_DB = [
+      { id: 'lat_pulldown', name: '렛풀다운', nameEn: 'Lat Pulldown', target: '등 (광배근)', category: 'back',
+        desc: '상체를 약간 뒤로 기울이고, 바를 가슴 위쪽으로 당겨 내립니다. 팔꿈치를 아래로 향하게 하며 광배근의 수축을 느끼세요.',
+        setup: '무릎 패드를 허벅지에 밀착시키고, 그립 너비를 어깨보다 약간 넓게 잡습니다. 무게는 본인 체중의 40~60%로 시작하세요.',
+        tips: ['팔이 아닌 등으로 당기는 느낌에 집중', '바를 너무 아래로 내리지 않기', '몸을 과도하게 뒤로 젖히지 않기'] },
+      { id: 'leg_press', name: '레그프레스', nameEn: 'Leg Press', target: '하체 (대퇴사두근)', category: 'legs',
+        desc: '발판에 발을 어깨 너비로 놓고, 무릎이 90도가 될 때까지 천천히 내린 후 밀어 올립니다.',
+        setup: '등받이 각도를 45도로 설정하고, 안전 스토퍼를 반드시 확인합니다. 발 위치에 따라 자극 부위가 달라집니다.',
+        tips: ['무릎이 발끝을 넘어가지 않도록 주의', '엉덩이가 시트에서 뜨지 않도록', '호흡: 내릴 때 마시고 밀 때 내쉬기'] },
+      { id: 'chest_press', name: '체스트프레스', nameEn: 'Chest Press Machine', target: '가슴 (대흉근)', category: 'chest',
+        desc: '핸들을 가슴 높이에 맞추고, 가슴 근육의 수축을 느끼며 천천히 밀어냅니다. 팔꿈치가 어깨 높이보다 약간 아래에 위치하도록 합니다.',
+        setup: '시트 높이를 조절하여 핸들이 가슴 중간 높이에 오도록 합니다. 등을 시트에 밀착시키세요.',
+        tips: ['어깨가 으쓱하지 않도록 주의', '가슴을 펴고 견갑골을 모은 상태 유지', '완전히 팔을 펴지 말고 약간 굽힌 상태에서 멈추기'] },
+      { id: 'smith_machine', name: '스미스 머신', nameEn: 'Smith Machine', target: '다목적', category: 'multi',
+        desc: '바벨이 가이드 레일에 고정되어 있어 안전하게 스쿼트, 벤치프레스 등 다양한 운동을 할 수 있습니다.',
+        setup: '안전 스토퍼 높이를 반드시 설정하세요. 바를 회전시켜 잠금을 해제하고, 운동 후 다시 잠급니다.',
+        tips: ['프리웨이트와 궤적이 다르므로 발 위치 조정 필요', '안전 스토퍼 설정 필수', '혼자 운동할 때 안전한 선택'] },
+      { id: 'cable_crossover', name: '케이블 크로스오버', nameEn: 'Cable Crossover', target: '가슴 (내측)', category: 'chest',
+        desc: '양손에 케이블 핸들을 잡고 몸 앞에서 교차시키듯 모읍니다. 가슴 안쪽의 수축을 느끼세요.',
+        setup: '풀리 높이를 어깨 위로 설정하고, 한 발을 앞으로 내딛어 안정적인 자세를 잡습니다.',
+        tips: ['팔꿈치를 약간 굽힌 상태 유지', '천천히 제어하며 수축과 이완 반복', '가벼운 무게로 자극 연습 후 증량'] },
+      { id: 'leg_curl', name: '레그컬', nameEn: 'Leg Curl Machine', target: '하체 (햄스트링)', category: 'legs',
+        desc: '패드를 발목 뒤에 걸고, 무릎을 구부려 패드를 엉덩이 쪽으로 당겨 올립니다.',
+        setup: '기계의 회전축이 무릎 옆에 오도록 시트를 조절합니다. 패드가 아킬레스건 바로 위에 위치하도록 설정하세요.',
+        tips: ['상체를 들지 말고 엎드린 상태 유지', '천천히 내리며 네거티브 자극 활용', '발목을 세워서(당겨서) 수행하면 효과 ↑'] },
+      { id: 'shoulder_press', name: '숄더프레스 머신', nameEn: 'Shoulder Press Machine', target: '어깨 (삼각근)', category: 'shoulder',
+        desc: '핸들을 어깨 높이에서 잡고 머리 위로 밀어 올립니다. 팔꿈치가 완전히 펴지기 직전에 멈춥니다.',
+        setup: '시트 높이를 조절하여 핸들 시작 위치가 귀 높이에 오도록 합니다.',
+        tips: ['목을 앞으로 빼지 않도록 주의', '코어에 힘을 주고 허리를 보호', '어깨를 으쓱하지 않도록 주의'] },
+      { id: 'pec_deck', name: '펙덱 플라이', nameEn: 'Pec Deck Fly', target: '가슴 (대흉근)', category: 'chest',
+        desc: '팔을 벌린 상태에서 패드를 가슴 앞으로 모읍니다. 가슴의 수축을 최대한 느끼세요.',
+        setup: '시트 높이를 조절하여 팔꿈치가 어깨 높이에 오도록 합니다.',
+        tips: ['팔 전체가 아닌 가슴으로 모으는 느낌', '모았을 때 1~2초 유지', '너무 무거운 무게는 어깨 부상 위험'] },
+      { id: 'rowing', name: '시티드로우', nameEn: 'Seated Row', target: '등 (승모근, 광배근)', category: 'back',
+        desc: '가슴을 패드에 밀착하고 핸들을 배꼽 쪽으로 당깁니다. 등 근육의 수축을 느끼세요.',
+        setup: '가슴 패드 높이를 조절하고, 팔을 완전히 펼 수 있는 거리에 앉습니다.',
+        tips: ['당길 때 견갑골을 모으기', '어깨가 올라가지 않도록 주의', '천천히 제어하며 돌아가기'] },
+      { id: 'leg_extension', name: '레그 익스텐션', nameEn: 'Leg Extension', target: '하체 (대퇴사두근)', category: 'legs',
+        desc: '발목 앞에 패드를 걸고, 무릎을 펴서 다리를 들어올립니다.',
+        setup: '등받이에 등을 밀착시키고, 기계 회전축이 무릎 옆에 오도록 합니다.',
+        tips: ['완전히 펴지는 지점에서 1초 유지', '천천히 내리기', '과도한 무게는 무릎 부상 위험'] },
+    ];
 
-      // Animate progress bar on load
-      setTimeout(() => {
-        const progressBars = document.querySelectorAll('.progress-fill');
-        progressBars.forEach(bar => {
-          bar.style.width = bar.style.width; // trigger reflow
-        });
-      }, 300);
+    const ROUTINES_PRESETS = {
+      chest: [
+        { name: '벤치프레스', sets: 4, weight: 60, reps: '8~10', target: 'chest', equipment: 'barbell' },
+        { name: '인클라인 덤벨 프레스', sets: 3, weight: 20, reps: '10~12', target: 'chest', equipment: 'dumbbell' },
+        { name: '케이블 플라이', sets: 3, weight: 15, reps: '12~15', target: 'chest', equipment: 'cable' },
+        { name: '트라이셉스 푸시다운', sets: 3, weight: 25, reps: '12', target: 'triceps', equipment: 'cable' },
+      ],
+      back: [
+        { name: '렛풀다운', sets: 4, weight: 50, reps: '8~10', target: 'back', equipment: 'cable', altName: '시티드로우' },
+        { name: '바벨 로우', sets: 4, weight: 50, reps: '8~10', target: 'back', equipment: 'barbell' },
+        { name: '시티드로우', sets: 3, weight: 40, reps: '10~12', target: 'back', equipment: 'cable' },
+        { name: '페이스풀', sets: 3, weight: 10, reps: '15', target: 'rear_delt', equipment: 'cable' },
+      ],
+      legs: [
+        { name: '스쿼트', sets: 4, weight: 60, reps: '8~10', target: 'quads', equipment: 'barbell' },
+        { name: '레그프레스', sets: 3, weight: 100, reps: '10~12', target: 'quads', equipment: 'machine' },
+        { name: '레그컬', sets: 3, weight: 30, reps: '12', target: 'hamstrings', equipment: 'machine' },
+        { name: '카프레이즈', sets: 4, weight: 40, reps: '15~20', target: 'calves', equipment: 'machine' },
+      ],
+      shoulder: [
+        { name: '오버헤드 프레스', sets: 4, weight: 30, reps: '8~10', target: 'shoulder', equipment: 'barbell' },
+        { name: '사이드 레터럴 레이즈', sets: 3, weight: 8, reps: '12~15', target: 'shoulder', equipment: 'dumbbell' },
+        { name: '페이스풀', sets: 3, weight: 12, reps: '15', target: 'rear_delt', equipment: 'cable' },
+        { name: '숄더프레스 머신', sets: 3, weight: 25, reps: '10', target: 'shoulder', equipment: 'machine' },
+      ],
+      arms: [
+        { name: '바벨 컬', sets: 3, weight: 25, reps: '10~12', target: 'biceps', equipment: 'barbell' },
+        { name: '해머 컬', sets: 3, weight: 12, reps: '12', target: 'biceps', equipment: 'dumbbell' },
+        { name: '트라이셉스 푸시다운', sets: 3, weight: 25, reps: '12', target: 'triceps', equipment: 'cable' },
+        { name: '오버헤드 익스텐션', sets: 3, weight: 15, reps: '12', target: 'triceps', equipment: 'dumbbell' },
+      ],
+      core: [
+        { name: '플랭크', sets: 3, weight: 0, reps: '60초', target: 'core', equipment: 'bodyweight' },
+        { name: '크런치', sets: 3, weight: 0, reps: '20', target: 'core', equipment: 'bodyweight' },
+        { name: '레그레이즈', sets: 3, weight: 0, reps: '15', target: 'core', equipment: 'bodyweight' },
+        { name: '러시안 트위스트', sets: 3, weight: 5, reps: '20', target: 'core', equipment: 'dumbbell' },
+      ],
+    };
 
-      // Congestion chip click handler (demo)
-      const congestionChips = document.querySelectorAll('#chip-congestion, #chip-congestion-desktop');
-      congestionChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          chip.classList.add('ring-2', 'ring-emerald-300');
-          setTimeout(() => chip.classList.remove('ring-2', 'ring-emerald-300'), 1000);
-        });
-      });
+    const ALTERNATIVES = {
+      chest: ['체스트프레스 머신', '덤벨 플라이', '푸시업', '펙덱 플라이', '딥스'],
+      back: ['시티드로우', '덤벨 로우', '티바 로우', '풀업', '케이블 풀오버'],
+      quads: ['레그 익스텐션', '고블렛 스쿼트', '불가리안 스플릿 스쿼트', '핵 스쿼트'],
+      hamstrings: ['루마니안 데드리프트', '굿모닝', '레그컬'],
+      shoulder: ['덤벨 숄더프레스', '숄더프레스 머신', '아놀드 프레스'],
+      triceps: ['클로즈그립 벤치프레스', '딥스', '오버헤드 익스텐션'],
+      biceps: ['인클라인 덤벨 컬', '컨센트레이션 컬', '케이블 컬'],
+    };
 
-      // AI Start button interaction
-      const aiStartBtn = document.getElementById('btn-ai-start');
-      if (aiStartBtn) {
-        aiStartBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          aiStartBtn.innerHTML = `
-            <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-            </svg>
-            루틴 생성 중...
-          `;
-          setTimeout(() => {
-            aiStartBtn.innerHTML = `
-              <i data-lucide="check" class="w-4 h-4"></i>
-              루틴이 준비되었어요!
-            `;
-            lucide.createIcons();
-            setTimeout(() => {
-              aiStartBtn.innerHTML = `
-                <i data-lucide="play" class="w-4 h-4"></i>
-                지금 시작하기
-              `;
-              lucide.createIcons();
-            }, 2000);
-          }, 2000);
-        });
-      }
+    // ==================== STATE ====================
+    let currentView = 'home';
+    let sessionTimer = null;
+    let sessionStart = null;
+    let restTimerInterval = null;
+    let restSeconds = 0;
+    let currentSessionExercises = [];
+    let sessionSets = {};
+    let calYear = 2026, calMonth = 7;
 
-      // Mobile nav active state toggle
-      const navItems = document.querySelectorAll('#nav-home, #nav-ai, #nav-routine, #nav-settings');
-      navItems.forEach(item => {
-        item.addEventListener('click', (e) => {
-          e.preventDefault();
-          navItems.forEach(n => {
-            n.classList.remove('nav-active');
-            n.querySelector('i').classList.remove('text-brand-600');
-            n.querySelector('i').classList.add('text-surface-400');
-            n.querySelector('span').classList.remove('text-brand-600', 'font-bold');
-            n.querySelector('span').classList.add('text-surface-400', 'font-medium');
-          });
-          item.classList.add('nav-active');
-          item.querySelector('i').classList.remove('text-surface-400');
-          item.querySelector('i').classList.add('text-brand-600');
-          item.querySelector('span').classList.remove('text-surface-400', 'font-medium');
-          item.querySelector('span').classList.add('text-brand-600', 'font-bold');
-        });
-      });
-
-      // Chart toggle
-      const weeklyBtn = document.getElementById('btn-chart-weekly');
-      const monthlyBtn = document.getElementById('btn-chart-monthly');
-      if (weeklyBtn && monthlyBtn) {
-        [weeklyBtn, monthlyBtn].forEach(btn => {
-          btn.addEventListener('click', () => {
-            weeklyBtn.classList.toggle('bg-white', btn === weeklyBtn);
-            weeklyBtn.classList.toggle('text-surface-700', btn === weeklyBtn);
-            weeklyBtn.classList.toggle('shadow-sm', btn === weeklyBtn);
-            weeklyBtn.classList.toggle('text-surface-400', btn !== weeklyBtn);
-            monthlyBtn.classList.toggle('bg-white', btn === monthlyBtn);
-            monthlyBtn.classList.toggle('text-surface-700', btn === monthlyBtn);
-            monthlyBtn.classList.toggle('shadow-sm', btn === monthlyBtn);
-            monthlyBtn.classList.toggle('text-surface-400', btn !== monthlyBtn);
-          });
-        });
-      }
-
-      // Intersection Observer for scroll animations
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px',
+    // ==================== LOCALSTORAGE ====================
+    function loadState() {
+      return JSON.parse(localStorage.getItem('campusFitState') || 'null');
+    }
+    function saveState(state) {
+      localStorage.setItem('campusFitState', JSON.stringify(state));
+    }
+    function getState() {
+      return loadState() || {
+        verified: false,
+        email: '',
+        name: '김민준',
+        goal: '',
+        place: '',
+        level: '',
+        workoutLog: { '2026-07-14': true, '2026-07-15': true, '2026-07-17': true, '2026-07-18': true },
+        customRoutines: [
+          { id: 'r1', name: '월요일 상체 루틴', icon: '💪', exercises: [{name:'벤치프레스',sets:4,weight:60,reps:'8~10'},{name:'인클라인 덤벨',sets:3,weight:20,reps:'10~12'},{name:'케이블 플라이',sets:3,weight:15,reps:'12~15'},{name:'트라이셉스 푸시다운',sets:3,weight:25,reps:'12'},{name:'딥스',sets:3,weight:0,reps:'10'}] },
+          { id: 'r2', name: '수요일 하체 루틴', icon: '🦵', exercises: [{name:'스쿼트',sets:4,weight:60,reps:'8~10'},{name:'레그프레스',sets:3,weight:100,reps:'10~12'},{name:'레그컬',sets:3,weight:30,reps:'12'},{name:'카프레이즈',sets:4,weight:40,reps:'15~20'}] },
+          { id: 'r3', name: '공강 자취방 홈트', icon: '🏠', exercises: [{name:'푸시업',sets:3,weight:0,reps:'15'},{name:'스쿼트',sets:3,weight:0,reps:'20'},{name:'플랭크',sets:3,weight:0,reps:'60초'},{name:'버피',sets:3,weight:0,reps:'10'},{name:'마운틴클라이머',sets:3,weight:0,reps:'20'},{name:'크런치',sets:3,weight:0,reps:'20'}] },
+        ],
       };
+    }
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            observer.unobserve(entry.target);
+    // ==================== TOAST ====================
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // ==================== NAVIGATION ====================
+    function navigate(view) {
+      currentView = view;
+      document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+
+      // Update mobile bottom nav
+      document.querySelectorAll('.btm-nav').forEach(n => {
+        const isActive = n.dataset.nav === view;
+        n.classList.toggle('nav-active', isActive);
+        const icon = n.querySelector('i');
+        const span = n.querySelector('span');
+        if (icon) { icon.classList.toggle('text-brand-600', isActive); icon.classList.toggle('text-surface-400', !isActive); }
+        if (span) { span.classList.toggle('text-brand-600', isActive); span.classList.toggle('font-bold', isActive); span.classList.toggle('text-surface-400', !isActive); span.classList.toggle('font-medium', !isActive); }
+      });
+
+      // Update desktop sidebar
+      document.querySelectorAll('.sidebar-link').forEach(l => {
+        const isActive = l.dataset.nav === view;
+        l.classList.toggle('bg-brand-50', isActive);
+        l.classList.toggle('text-brand-700', isActive);
+        l.classList.toggle('font-semibold', isActive);
+        l.classList.toggle('text-surface-500', !isActive);
+        l.classList.toggle('font-medium', !isActive);
+      });
+
+      // Update desktop header
+      const titles = { home: '오늘도 함께 운동해볼까요?', ai: 'AI 루틴 생성', routine: '루틴 & 다이어리', search: '기구 검색 가이드', settings: '설정' };
+      const el = document.getElementById('desktop-title');
+      if (el) el.textContent = titles[view] || '';
+
+      // Render view-specific content
+      if (view === 'search') renderEquipmentView();
+      if (view === 'routine') { renderCalendar(); renderRoutineList(); }
+      if (view === 'home') renderCalendarStrip();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // ==================== ONBOARDING ====================
+    function initOnboarding() {
+      const state = getState();
+      if (!state.verified) {
+        document.getElementById('modal-onboarding').classList.add('active');
+      }
+
+      // Send code
+      document.getElementById('btn-send-code').addEventListener('click', () => {
+        const email = document.getElementById('input-email').value.trim();
+        if (!email.endsWith('.ac.kr') && !email.includes('@')) {
+          document.getElementById('email-error').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('email-error').classList.add('hidden');
+        document.getElementById('btn-send-code').innerHTML = '<svg class="animate-spin w-4 h-4 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>';
+        setTimeout(() => {
+          document.getElementById('btn-send-code').textContent = '코드가 전송되었습니다 ✓';
+          document.getElementById('btn-send-code').classList.add('bg-emerald-500');
+          document.getElementById('code-section').classList.remove('hidden');
+          setupCodeInputs();
+        }, 1500);
+      });
+
+      // Verify code
+      document.getElementById('btn-verify-code').addEventListener('click', () => {
+        const digits = document.querySelectorAll('.code-digit');
+        const code = Array.from(digits).map(d => d.value).join('');
+        if (code.length === 6) {
+          const state = getState();
+          state.email = document.getElementById('input-email').value.trim();
+          state.name = state.email.split('@')[0];
+          saveState(state);
+          document.getElementById('onboard-step-1').classList.add('hidden');
+          document.getElementById('onboard-step-2').classList.remove('hidden');
+        }
+      });
+
+      // Chip selectors in onboarding
+      setupChipGroup('goal-chips');
+      setupChipGroup('place-chips');
+      setupChipGroup('level-chips');
+
+      // Complete onboarding
+      document.getElementById('btn-onboard-complete').addEventListener('click', () => {
+        const goal = getSelectedChip('goal-chips');
+        const place = getSelectedChip('place-chips');
+        const level = getSelectedChip('level-chips');
+        if (!goal || !place || !level) { showToast('모든 항목을 선택해주세요'); return; }
+        const state = getState();
+        state.verified = true;
+        state.goal = goal;
+        state.place = place;
+        state.level = level;
+        saveState(state);
+        document.getElementById('modal-onboarding').classList.remove('active');
+        showToast('환영합니다! 🎉');
+        updateProfileUI();
+      });
+    }
+
+    function setupCodeInputs() {
+      const digits = document.querySelectorAll('.code-digit');
+      digits.forEach((input, i) => {
+        input.addEventListener('input', () => {
+          if (input.value && i < digits.length - 1) digits[i + 1].focus();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !input.value && i > 0) digits[i - 1].focus();
+        });
+      });
+      digits[0].focus();
+    }
+
+    function setupChipGroup(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.querySelectorAll('.chip-select').forEach(chip => {
+        chip.addEventListener('click', () => {
+          container.querySelectorAll('.chip-select').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+        });
+      });
+    }
+
+    function getSelectedChip(containerId) {
+      const el = document.querySelector(`#${containerId} .chip-select.selected`);
+      return el ? el.dataset.value : null;
+    }
+
+    function updateProfileUI() {
+      const state = getState();
+      const goalMap = { diet: '🏃 다이어트', bulk: '💪 벌크업', stamina: '❤️ 체력 증진' };
+      const placeMap = { gym: '🏋️ 학교 헬스장', home: '🏠 홈트' };
+      const levelMap = { beginner: '🌱 초급', intermediate: '🌿 중급', advanced: '🌳 고급' };
+
+      const nameEls = ['sidebar-name', 'settings-name'];
+      const emailEls = ['sidebar-email', 'settings-email'];
+      nameEls.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = state.name || '김민준'; });
+      emailEls.forEach(id => { const el = document.getElementById(id); if (el) el.textContent = state.email || 'minjun@korea.ac.kr'; });
+
+      const avatarChar = (state.name || '김')[0];
+      ['sidebar-avatar', 'settings-avatar'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = avatarChar; });
+      const btnProfile = document.getElementById('btn-profile');
+      if (btnProfile) btnProfile.textContent = avatarChar;
+
+      const sg = document.getElementById('settings-goal'); if (sg) sg.textContent = goalMap[state.goal] || '-';
+      const sp = document.getElementById('settings-place'); if (sp) sp.textContent = placeMap[state.place] || '-';
+      const sl = document.getElementById('settings-level'); if (sl) sl.textContent = levelMap[state.level] || '-';
+    }
+
+    // ==================== AI ROUTINE ====================
+    function initAI() {
+      setupChipGroup('time-chips');
+      setupChipGroup('ai-place-chips');
+      setupChipGroup('focus-chips');
+
+      document.getElementById('btn-generate-routine').addEventListener('click', () => {
+        const focus = getSelectedChip('focus-chips') || 'chest';
+        document.getElementById('ai-form-section').classList.add('hidden');
+        document.getElementById('ai-loading-section').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('ai-loading-section').classList.add('hidden');
+          startSession(focus);
+        }, 2500);
+      });
+
+      document.getElementById('btn-end-session').addEventListener('click', endSession);
+      document.getElementById('btn-skip-timer').addEventListener('click', skipRestTimer);
+    }
+
+    function startSession(focus) {
+      const time = getSelectedChip('time-chips') || '45';
+      const place = getSelectedChip('ai-place-chips') || 'gym';
+      const placeNames = { gym: '학교 헬스장', home: '자취방 홈트', outside: '야외' };
+      const focusNames = { chest: '가슴 & 삼두', back: '등 & 이두', legs: '하체', shoulder: '어깨', arms: '팔', core: '코어' };
+
+      currentSessionExercises = JSON.parse(JSON.stringify(ROUTINES_PRESETS[focus] || ROUTINES_PRESETS.chest));
+      sessionSets = {};
+      currentSessionExercises.forEach((ex, i) => {
+        sessionSets[i] = Array(ex.sets).fill(false);
+      });
+
+      document.getElementById('session-title').textContent = (focusNames[focus] || focus) + ' 루틴';
+      document.getElementById('session-subtitle').textContent = `${placeNames[place]} · 약 ${time}분`;
+
+      document.getElementById('ai-session-section').classList.remove('hidden');
+      renderSessionExercises();
+
+      // Start elapsed timer
+      sessionStart = Date.now();
+      if (sessionTimer) clearInterval(sessionTimer);
+      sessionTimer = setInterval(updateElapsed, 1000);
+      updateElapsed();
+    }
+
+    function renderSessionExercises() {
+      const container = document.getElementById('session-exercise-list');
+      container.innerHTML = currentSessionExercises.map((ex, i) => {
+        const setDots = sessionSets[i].map((done, si) => `
+          <button class="set-check w-9 h-9 rounded-xl border-2 ${done ? 'bg-brand-500 border-brand-500 text-white' : 'border-surface-200 text-surface-400 hover:border-brand-300'} flex items-center justify-center text-xs font-bold transition-all"
+            onclick="App.toggleSet(${i}, ${si})">${done ? '✓' : si + 1}</button>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-card">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-lg bg-brand-50 flex items-center justify-center text-xs font-bold text-brand-500">${i + 1}</span>
+                <div>
+                  <p class="text-sm font-bold text-surface-800">${ex.name}</p>
+                  <p class="text-[11px] text-surface-400">${ex.sets}세트 · ${ex.weight}kg · ${ex.reps}회</p>
+                </div>
+              </div>
+              <button class="px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-600 text-[10px] font-bold hover:bg-amber-100 transition-colors flex items-center gap-1"
+                onclick="App.swapExercise(${i})">
+                <i data-lucide="repeat-2" class="w-3 h-3"></i> 교체
+              </button>
+            </div>
+            <div class="flex items-center gap-2">${setDots}</div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+      updateSessionVolume();
+    }
+
+    function toggleSet(exIdx, setIdx) {
+      sessionSets[exIdx][setIdx] = !sessionSets[exIdx][setIdx];
+      renderSessionExercises();
+
+      if (sessionSets[exIdx][setIdx]) {
+        // Check if all sets of this exercise are done
+        const allDone = sessionSets[exIdx].every(Boolean);
+        if (!allDone) {
+          startRestTimer(60);
+        }
+      }
+    }
+
+    function swapExercise(exIdx) {
+      const ex = currentSessionExercises[exIdx];
+      const altPool = ALTERNATIVES[ex.target] || ALTERNATIVES.chest;
+      const filtered = altPool.filter(name => name !== ex.name);
+      const newName = filtered[Math.floor(Math.random() * filtered.length)] || '덤벨 프레스';
+      currentSessionExercises[exIdx] = { ...ex, name: newName };
+      sessionSets[exIdx] = Array(ex.sets).fill(false);
+      renderSessionExercises();
+      showToast(`${newName}(으)로 교체되었습니다`);
+    }
+
+    function startRestTimer(seconds) {
+      restSeconds = seconds;
+      const section = document.getElementById('rest-timer-section');
+      section.classList.remove('hidden');
+      section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      const circumference = 2 * Math.PI * 54;
+      const progress = document.getElementById('timer-progress');
+      const display = document.getElementById('timer-display');
+
+      if (restTimerInterval) clearInterval(restTimerInterval);
+      restTimerInterval = setInterval(() => {
+        restSeconds--;
+        display.textContent = restSeconds;
+        const offset = circumference * (1 - restSeconds / seconds);
+        progress.style.strokeDashoffset = offset;
+
+        if (restSeconds <= 5 && restSeconds > 0) {
+          // TTS countdown
+          try {
+            const utterance = new SpeechSynthesisUtterance(restSeconds <= 3 ? `${restSeconds}` : '');
+            utterance.lang = 'ko-KR';
+            utterance.rate = 1.2;
+            if (restSeconds <= 3) speechSynthesis.speak(utterance);
+          } catch (e) {}
+          // Vibration
+          if (navigator.vibrate) navigator.vibrate(100);
+        }
+
+        if (restSeconds <= 0) {
+          clearInterval(restTimerInterval);
+          // Final alert
+          try {
+            const msg = new SpeechSynthesisUtterance('다음 세트를 시작하세요!');
+            msg.lang = 'ko-KR';
+            speechSynthesis.speak(msg);
+          } catch (e) {}
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          setTimeout(() => section.classList.add('hidden'), 1500);
+        }
+      }, 1000);
+    }
+
+    function skipRestTimer() {
+      if (restTimerInterval) clearInterval(restTimerInterval);
+      document.getElementById('rest-timer-section').classList.add('hidden');
+    }
+
+    function updateElapsed() {
+      if (!sessionStart) return;
+      const elapsed = Math.floor((Date.now() - sessionStart) / 1000);
+      const min = Math.floor(elapsed / 60).toString().padStart(2, '0');
+      const sec = (elapsed % 60).toString().padStart(2, '0');
+      document.getElementById('session-elapsed').textContent = `${min}:${sec}`;
+    }
+
+    function updateSessionVolume() {
+      let vol = 0;
+      currentSessionExercises.forEach((ex, i) => {
+        const completedSets = sessionSets[i].filter(Boolean).length;
+        const repsNum = parseInt(ex.reps) || 10;
+        vol += completedSets * ex.weight * repsNum;
+      });
+      document.getElementById('session-volume').textContent = vol.toLocaleString() + ' kg';
+    }
+
+    function endSession() {
+      if (sessionTimer) clearInterval(sessionTimer);
+      if (restTimerInterval) clearInterval(restTimerInterval);
+
+      const elapsed = sessionStart ? Math.floor((Date.now() - sessionStart) / 1000) : 0;
+      const minutes = Math.round(elapsed / 60);
+      let vol = 0;
+      currentSessionExercises.forEach((ex, i) => {
+        const completedSets = sessionSets[i].filter(Boolean).length;
+        const repsNum = parseInt(ex.reps) || 10;
+        vol += completedSets * ex.weight * repsNum;
+      });
+      const kcal = Math.round(minutes * 5.5);
+
+      document.getElementById('report-time').textContent = minutes + '분';
+      document.getElementById('report-volume').textContent = vol.toLocaleString() + ' kg';
+      document.getElementById('report-kcal').textContent = '~' + kcal + ' kcal';
+
+      if (vol > 2000) {
+        document.getElementById('report-growth').classList.remove('hidden');
+        document.getElementById('report-growth-text').textContent = '이번 세션 볼륨이 ' + vol.toLocaleString() + 'kg! 계속 성장하고 있어요 💪';
+      }
+
+      // Log workout
+      const today = new Date().toISOString().slice(0, 10);
+      const state = getState();
+      state.workoutLog[today] = true;
+      saveState(state);
+
+      document.getElementById('modal-session-complete').classList.add('active');
+      document.getElementById('btn-close-report').addEventListener('click', () => {
+        document.getElementById('modal-session-complete').classList.remove('active');
+        document.getElementById('ai-session-section').classList.add('hidden');
+        document.getElementById('ai-form-section').classList.remove('hidden');
+        document.getElementById('rest-timer-section').classList.add('hidden');
+        sessionStart = null;
+        navigate('home');
+      });
+    }
+
+    // ==================== EQUIPMENT SEARCH ====================
+    function renderEquipmentView() {
+      // Popular searches
+      const popularEl = document.getElementById('popular-searches');
+      const popular = ['렛풀다운', '레그프레스', '체스트프레스', '스미스 머신', '케이블 크로스오버', '펙덱 플라이'];
+      popularEl.innerHTML = popular.map(name => `
+        <button class="px-3 py-1.5 rounded-lg bg-white border border-surface-200 text-xs font-medium text-surface-600 hover:bg-brand-50 hover:border-brand-300 hover:text-brand-600 transition-colors"
+          onclick="App.searchEquipment('${name}')">${name}</button>
+      `).join('');
+
+      // Categories
+      const catEl = document.getElementById('equip-categories');
+      const cats = { chest: '가슴', back: '등', legs: '하체', shoulder: '어깨', multi: '다목적' };
+      catEl.innerHTML = Object.entries(cats).map(([key, label]) => {
+        const items = EQUIPMENT_DB.filter(e => e.category === key);
+        return `
+          <div class="mb-5">
+            <h4 class="text-sm font-bold text-surface-800 mb-2">${label} 기구</h4>
+            <div class="space-y-2">
+              ${items.map(eq => `
+                <div class="equip-card bg-white rounded-xl p-4 shadow-card cursor-pointer transition-all hover:shadow-card-hover"
+                  onclick="App.openEquipModal('${eq.id}')">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><i data-lucide="dumbbell" class="w-5 h-5 text-brand-400"></i></div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm font-bold text-surface-800">${eq.name}</p>
+                      <p class="text-[11px] text-surface-400">${eq.nameEn} · ${eq.target}</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderEquipResults('');
+      lucide.createIcons();
+    }
+
+    function searchEquipment(query) {
+      document.getElementById('equip-search-input').value = query;
+      renderEquipResults(query);
+    }
+
+    function renderEquipResults(query) {
+      const container = document.getElementById('equip-results');
+      const catSection = document.getElementById('equip-categories');
+      if (!query) { container.innerHTML = ''; catSection.classList.remove('hidden'); return; }
+
+      catSection.classList.add('hidden');
+      const results = EQUIPMENT_DB.filter(e => e.name.includes(query) || e.nameEn.toLowerCase().includes(query.toLowerCase()) || e.target.includes(query));
+
+      if (results.length === 0) {
+        container.innerHTML = `<div class="text-center py-12"><i data-lucide="search-x" class="w-12 h-12 mx-auto text-surface-200 mb-3"></i><p class="text-sm text-surface-400">검색 결과가 없어요</p></div>`;
+      } else {
+        container.innerHTML = results.map(eq => `
+          <div class="equip-card bg-white rounded-xl p-4 shadow-card cursor-pointer transition-all hover:shadow-card-hover"
+            onclick="App.openEquipModal('${eq.id}')">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center"><i data-lucide="dumbbell" class="w-5 h-5 text-brand-400"></i></div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold text-surface-800">${eq.name}</p>
+                <p class="text-[11px] text-surface-400">${eq.nameEn} · ${eq.target}</p>
+              </div>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-surface-300"></i>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function openEquipModal(id) {
+      const eq = EQUIPMENT_DB.find(e => e.id === id);
+      if (!eq) return;
+      document.getElementById('equip-modal-title').textContent = eq.name;
+      document.getElementById('equip-modal-body').innerHTML = `
+        <div class="w-full h-40 rounded-xl bg-gradient-to-br from-brand-50 to-brand-100 flex items-center justify-center mb-4">
+          <i data-lucide="dumbbell" class="w-16 h-16 text-brand-300"></i>
+        </div>
+        <div class="mb-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded-md bg-brand-50 text-brand-600 text-[10px] font-bold">${eq.category}</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 text-[10px] font-bold">${eq.target}</span>
+          </div>
+          <h3 class="text-lg font-bold text-surface-900">${eq.name} <span class="text-sm font-normal text-surface-400">${eq.nameEn}</span></h3>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-surface-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="play-circle" class="w-4 h-4 text-brand-500"></i> 사용 방법</h4>
+            <p class="text-sm text-surface-600 leading-relaxed">${eq.desc}</p>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-surface-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="wrench" class="w-4 h-4 text-amber-500"></i> 세팅 가이드</h4>
+            <p class="text-sm text-surface-600 leading-relaxed">${eq.setup}</p>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-surface-800 mb-1.5 flex items-center gap-1.5"><i data-lucide="lightbulb" class="w-4 h-4 text-accent-lime"></i> 주의사항 & 팁</h4>
+            <ul class="space-y-1.5">
+              ${eq.tips.map(tip => `<li class="flex items-start gap-2 text-sm text-surface-600"><span class="text-brand-500 mt-0.5">•</span>${tip}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-equipment').classList.add('active');
+      lucide.createIcons();
+    }
+
+    // ==================== CALENDAR ====================
+    function renderCalendar() {
+      const state = getState();
+      const grid = document.getElementById('calendar-grid');
+      const label = document.getElementById('calendar-month-label');
+      label.textContent = `${calYear}년 ${calMonth}월`;
+
+      const firstDay = new Date(calYear, calMonth - 1, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+      const today = new Date();
+      const todayStr = today.toISOString().slice(0, 10);
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += '<div class="h-10"></div>';
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isToday = dateStr === todayStr;
+        const hasWorkout = state.workoutLog[dateStr];
+        html += `
+          <div class="cal-cell relative h-10 rounded-lg flex items-center justify-center cursor-pointer text-sm font-medium
+            ${isToday ? 'today bg-brand-50 text-brand-700 font-bold' : 'text-surface-600 hover:bg-surface-50'}
+            ${hasWorkout ? 'has-workout' : ''}"
+            onclick="App.selectCalDate('${dateStr}', ${d})">
+            ${d}
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectCalDate(dateStr, day) {
+      const state = getState();
+      const detail = document.getElementById('calendar-detail');
+      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+      const date = new Date(dateStr);
+      const dayName = dayNames[date.getDay()];
+
+      document.getElementById('cal-detail-date').textContent = `${calMonth}월 ${day}일 ${dayName}요일`;
+
+      if (state.workoutLog[dateStr]) {
+        document.getElementById('cal-detail-badge').textContent = '운동 완료 ✅';
+        document.getElementById('cal-detail-badge').className = 'px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-600 text-[10px] font-bold';
+        document.getElementById('cal-detail-body').innerHTML = `
+          <div class="bg-surface-50 rounded-xl p-3">
+            <p class="text-xs font-semibold text-surface-700">운동을 완료했어요! 💪</p>
+            <p class="text-[11px] text-surface-400 mt-0.5">이 날의 상세 기록을 확인하세요</p>
+          </div>
+        `;
+      } else {
+        document.getElementById('cal-detail-badge').textContent = '운동 없음';
+        document.getElementById('cal-detail-badge').className = 'px-2 py-0.5 rounded-md bg-surface-100 text-surface-400 text-[10px] font-bold';
+        document.getElementById('cal-detail-body').innerHTML = `
+          <div class="bg-surface-50 rounded-xl p-3">
+            <p class="text-xs text-surface-400">이 날은 운동 기록이 없어요</p>
+          </div>
+        `;
+      }
+      detail.classList.remove('hidden');
+    }
+
+    function renderCalendarStrip() {
+      const state = getState();
+      const strip = document.getElementById('calendar-strip');
+      const dayLabels = ['월', '화', '수', '목', '금', '토', '일'];
+      const days = [14, 15, 16, 17, 18, 19, 20];
+      const today = 18; // Friday
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      strip.innerHTML = days.map((d, i) => {
+        const dateStr = `2026-07-${String(d).padStart(2, '0')}`;
+        const isToday = d === today;
+        const hasWorkout = state.workoutLog[dateStr];
+        const isFuture = d > today;
+
+        return `
+          <div class="flex flex-col items-center py-2 rounded-xl ${isToday ? 'bg-brand-50 border-2 border-brand-300' : 'cursor-pointer hover:bg-surface-50 transition-colors'} ${isFuture ? 'opacity-50' : ''}">
+            <span class="text-[10px] lg:text-xs ${isToday ? 'text-brand-500 font-bold' : 'text-surface-400 font-medium'}">${dayLabels[i]}</span>
+            <span class="text-sm lg:text-base ${isToday ? 'font-extrabold text-brand-700' : 'font-bold text-surface-' + (isFuture ? '400' : '700')} mt-0.5">${d}</span>
+            ${hasWorkout ? `<div class="w-5 h-5 mt-1 rounded-full bg-brand-500 flex items-center justify-center"><i data-lucide="check" class="w-3 h-3 text-white"></i></div>` : isFuture ? '<div class="w-5 h-5 mt-1 rounded-full bg-surface-100"></div>' : '<div class="w-5 h-5 mt-1 rounded-full bg-surface-200 flex items-center justify-center"><i data-lucide="minus" class="w-3 h-3 text-surface-400"></i></div>'}
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== ROUTINE MANAGEMENT ====================
+    function renderRoutineList() {
+      const state = getState();
+      const container = document.getElementById('routine-list');
+      const icons = ['💪', '🦵', '🏠', '🎯', '⚡', '🔥'];
+
+      container.innerHTML = state.customRoutines.map((r, i) => `
+        <div class="bg-white rounded-2xl p-4 shadow-card card-interactive">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 flex items-center justify-center text-xl">${r.icon || icons[i % icons.length]}</div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-bold text-surface-800 truncate">${r.name}</h4>
+              <p class="text-[11px] text-surface-400 mt-0.5">${r.exercises.length}종목 · 약 ${r.exercises.length * 10}분</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button class="p-2 rounded-lg hover:bg-surface-50 transition-colors" onclick="App.openShareModal()">
+                <i data-lucide="share-2" class="w-4 h-4 text-surface-400"></i>
+              </button>
+              <button class="p-2 rounded-lg hover:bg-red-50 transition-colors" onclick="App.deleteRoutine('${r.id}')">
+                <i data-lucide="trash-2" class="w-4 h-4 text-red-400"></i>
+              </button>
+            </div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1">
+            ${r.exercises.slice(0, 4).map(ex => `<span class="px-2 py-0.5 rounded-md bg-surface-50 text-[10px] text-surface-500 font-medium">${ex.name}</span>`).join('')}
+            ${r.exercises.length > 4 ? `<span class="px-2 py-0.5 rounded-md bg-surface-50 text-[10px] text-surface-400 font-medium">+${r.exercises.length - 4}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function initRoutineForm() {
+      document.getElementById('btn-add-routine').addEventListener('click', () => {
+        document.getElementById('routine-form-section').classList.remove('hidden');
+        document.getElementById('routine-name-input').value = '';
+        document.getElementById('routine-exercise-inputs').innerHTML = '';
+        addExerciseRow();
+        addExerciseRow();
+        document.getElementById('routine-form-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-add-exercise-row').addEventListener('click', addExerciseRow);
+
+      document.getElementById('btn-cancel-routine').addEventListener('click', () => {
+        document.getElementById('routine-form-section').classList.add('hidden');
+      });
+
+      document.getElementById('btn-save-routine').addEventListener('click', () => {
+        const name = document.getElementById('routine-name-input').value.trim();
+        if (!name) { showToast('루틴 이름을 입력해주세요'); return; }
+        const rows = document.querySelectorAll('.exercise-row');
+        const exercises = [];
+        rows.forEach(row => {
+          const eName = row.querySelector('.ex-name').value.trim();
+          if (eName) {
+            exercises.push({
+              name: eName,
+              sets: parseInt(row.querySelector('.ex-sets').value) || 3,
+              weight: parseInt(row.querySelector('.ex-weight').value) || 0,
+              reps: row.querySelector('.ex-reps').value || '10',
+            });
           }
         });
-      }, observerOptions);
+        if (exercises.length === 0) { showToast('최소 1개의 종목을 추가해주세요'); return; }
 
-      document.querySelectorAll('.animate-slide-up, .animate-slide-in-right, .animate-bounce-in').forEach(el => {
-        observer.observe(el);
+        const state = getState();
+        state.customRoutines.push({ id: 'r' + Date.now(), name, icon: '🎯', exercises });
+        saveState(state);
+        document.getElementById('routine-form-section').classList.add('hidden');
+        renderRoutineList();
+        showToast('루틴이 저장되었습니다! 🎉');
       });
-    });
-  </script>
+    }
 
+    function addExerciseRow() {
+      const container = document.getElementById('routine-exercise-inputs');
+      const row = document.createElement('div');
+      row.className = 'exercise-row flex gap-2 items-center';
+      row.innerHTML = `
+        <input class="ex-name flex-1 px-3 py-2 rounded-lg border border-surface-200 text-xs text-surface-700 placeholder:text-surface-300 outline-none focus:border-brand-400" placeholder="종목명" />
+        <input class="ex-sets w-14 px-2 py-2 rounded-lg border border-surface-200 text-xs text-center text-surface-700 outline-none focus:border-brand-400" placeholder="세트" type="number" value="3" />
+        <input class="ex-weight w-16 px-2 py-2 rounded-lg border border-surface-200 text-xs text-center text-surface-700 outline-none focus:border-brand-400" placeholder="kg" type="number" value="0" />
+        <input class="ex-reps w-16 px-2 py-2 rounded-lg border border-surface-200 text-xs text-center text-surface-700 outline-none focus:border-brand-400" placeholder="횟수" value="10" />
+        <button class="p-1.5 rounded-lg hover:bg-red-50 transition-colors" onclick="this.parentElement.remove()"><i data-lucide="x" class="w-3.5 h-3.5 text-red-400"></i></button>
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function deleteRoutine(id) {
+      const state = getState();
+      state.customRoutines = state.customRoutines.filter(r => r.id !== id);
+      saveState(state);
+      renderRoutineList();
+      showToast('루틴이 삭제되었습니다');
+    }
+
+    // ==================== SHARE ====================
+    function openShareModal() {
+      document.getElementById('modal-share').classList.add('active');
+    }
+
+    // ==================== SETTINGS ====================
+    function initSettings() {
+      document.getElementById('btn-reset-onboarding').addEventListener('click', () => {
+        localStorage.removeItem('campusFitState');
+        showToast('초기화되었습니다. 새로고침 해주세요.');
+        setTimeout(() => location.reload(), 1500);
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        localStorage.removeItem('campusFitState');
+        location.reload();
+      });
+    }
+
+    // ==================== INIT ====================
+    function init() {
+      lucide.createIcons();
+      initOnboarding();
+      updateProfileUI();
+      initAI();
+      initRoutineForm();
+      initSettings();
+      renderCalendarStrip();
+
+      // Navigation listeners
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigate(el.dataset.nav);
+        });
+      });
+
+      // Equipment search input
+      const searchInput = document.getElementById('equip-search-input');
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim();
+          clearBtn.classList.toggle('hidden', !q);
+          renderEquipResults(q);
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          clearBtn.classList.add('hidden');
+          renderEquipResults('');
+        });
+      }
+
+      // Close modals
+      document.getElementById('btn-close-equip-modal').addEventListener('click', () => {
+        document.getElementById('modal-equipment').classList.remove('active');
+      });
+      document.getElementById('btn-close-share').addEventListener('click', () => {
+        document.getElementById('modal-share').classList.remove('active');
+      });
+      document.getElementById('btn-copy-link').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('share-link-input').value).then(() => showToast('링크가 복사되었습니다!'));
+      });
+
+      // Calendar nav
+      document.getElementById('btn-prev-month').addEventListener('click', () => { calMonth--; if (calMonth < 1) { calMonth = 12; calYear--; } renderCalendar(); });
+      document.getElementById('btn-next-month').addEventListener('click', () => { calMonth++; if (calMonth > 12) { calMonth = 1; calYear++; } renderCalendar(); });
+
+      // Chart toggle
+      document.querySelectorAll('.chart-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chart-toggle').forEach(b => {
+            b.classList.remove('bg-white', 'text-surface-700', 'shadow-sm');
+            b.classList.add('text-surface-400');
+          });
+          btn.classList.add('bg-white', 'text-surface-700', 'shadow-sm');
+          btn.classList.remove('text-surface-400');
+        });
+      });
+
+      // Profile button -> settings
+      const profileBtn = document.getElementById('btn-profile');
+      if (profileBtn) profileBtn.addEventListener('click', () => navigate('settings'));
+    }
+
+    // Public API
+    return { init, navigate, toggleSet, swapExercise, searchEquipment, openEquipModal, selectCalDate, deleteRoutine, openShareModal };
+  })();
+
+  document.addEventListener('DOMContentLoaded', App.init);
+  </script>
 </body>
 </html>
